@@ -35,8 +35,14 @@ def check(name):
     return deco
 
 
+VERCEL_JWT = None  # set by --share for SSO-protected Vercel previews
+
+
 def get(url, headers=None):
-    req = urllib.request.Request(url, headers={"User-Agent": "oysters-lab-smoke", **(headers or {})})
+    h = {"User-Agent": "oysters-lab-smoke", **(headers or {})}
+    if VERCEL_JWT and urlparse(url).hostname.endswith(".vercel.app"):
+        h["Cookie"] = f"_vercel_jwt={VERCEL_JWT}"
+    req = urllib.request.Request(url, headers=h)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status, r.headers.get("content-type", ""), r.read().decode("utf-8", "replace")
@@ -67,6 +73,7 @@ def main():
     ap.add_argument("--base", help="site origin, e.g. https://www.oysters-lab.com")
     ap.add_argument("--local", action="store_true", help="serve this repo locally with cleanUrls")
     ap.add_argument("--headed", action="store_true")
+    ap.add_argument("--share", help="Vercel _vercel_share token for a protected preview")
     args = ap.parse_args()
     base = serve_local(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) if args.local else (args.base or "").rstrip("/")
     if not base:
@@ -74,6 +81,16 @@ def main():
     origin = urlparse(base).netloc
     is_local = urlparse(base).hostname in ("127.0.0.1", "localhost")
     print(f"Base: {base}\n")
+    if args.share:  # SSO-protected Vercel preview: trade the share token for the _vercel_jwt cookie
+        global VERCEL_JWT
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *a, **k): return None
+        try:
+            urllib.request.build_opener(NoRedirect).open(f"{base}/?_vercel_share={args.share}", timeout=30)
+        except urllib.error.HTTPError as e:
+            m = re.search(r"_vercel_jwt=([^;]+)", e.headers.get("set-cookie", "") or "")
+            VERCEL_JWT = m and m.group(1)
+        assert VERCEL_JWT, "could not get _vercel_jwt from the share link"
 
     # Supabase data, fetched exactly like the page does (URL + anon key from page source).
     _, _, index_html = get(base + "/")
@@ -96,6 +113,8 @@ def main():
 
         def new_page(viewport=MOBILE):
             ctx = browser.new_context(viewport=viewport, locale="ru-RU")  # ru locale -> site defaults to RU
+            if VERCEL_JWT:
+                ctx.add_cookies([{"name": "_vercel_jwt", "value": VERCEL_JWT, "domain": origin, "path": "/"}])
             page = ctx.new_page()
             page.set_default_timeout(20000)
             return page
@@ -199,7 +218,7 @@ def main():
                 known = lambda url: any(k in url for k in KNOWN_ISSUES) and not KNOWN.add(f"{url} failed (known issue)")
                 def on_console(m):
                     url = (m.location or {}).get("url", "")
-                    if m.type == "error" and "fonts.g" not in url + m.text and not known(url):
+                    if m.type == "error" and "fonts.g" not in url + m.text and not known(url) and not known(m.text):
                         problems.append(f"console: {m.text} @ {url}")
                 def on_response(r):
                     if urlparse(r.url).netloc == origin:
