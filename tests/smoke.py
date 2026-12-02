@@ -13,7 +13,11 @@ from playwright.sync_api import expect, sync_playwright
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 MOBILE, DESKTOP = {"width": 390, "height": 844}, {"width": 1366, "height": 900}
-KNOWN_ISSUES = ["favicon"]  # /favicon.ico returns 404 in production; reported, not failed
+# Vercel Web Analytics script: 404 locally and until it is enabled in the Vercel dashboard; reported, not failed
+KNOWN_ISSUES = ["/_vercel/insights/"]
+SITE = "https://www.oysters-lab.com"
+ACTION_BAR = ["tel:+37376870870", "https://wa.me/37376870870?text=", "https://t.me/+37376870870",
+              "viber://chat?number=%2B37376870870", "/about#delivery"]
 RESULTS, KNOWN = [], set()
 
 
@@ -106,8 +110,6 @@ def main():
         def _():
             bad = {p: s for p in ["/", "/about", "/robots.txt", "/sitemap.xml"] if (s := get(base + p)[0]) != 200}
             assert not bad, bad
-            if (s := get(base + "/favicon.ico")[0]) != 200:  # headless Chrome never requests it, so probe directly
-                KNOWN.add(f"{base}/favicon.ico -> HTTP {s} (known issue)")
 
         @check("1. /admin returns 200 and shows a login form (not submitted)")
         def _():
@@ -254,6 +256,62 @@ def main():
                 if status != 200 or "json" not in ctype:
                     bad.append(f"{url}: {status} {ctype}")
             assert not bad, bad
+
+        # 11. SEO head
+        for path in ("/", "/about"):
+            @check(f"11. canonical {SITE}{path} and og:image resolving 200 on {path}")
+            def _(path=path):
+                _, _, html = get(base + path)
+                canon = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+                assert canon and canon.group(1) == SITE + path, f"canonical {canon and canon.group(1)}"
+                og = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+                assert og and og.group(1).startswith(SITE + "/"), f"og:image {og and og.group(1)}"
+                # Absolute prod URL: check the same path on the tested base (prod may not have it yet).
+                assert get(base + urlparse(og.group(1)).path)[0] == 200, f"{og.group(1)} not served by {base}"
+
+        @check("11. JSON-LD Restaurant and an H1 on /")
+        def _():
+            page = new_page()
+            page.goto(base + "/", wait_until="networkidle")
+            ld = page.eval_on_selector_all('script[type="application/ld+json"]', "els => els.map(e => JSON.parse(e.textContent))")
+            rest = [o for o in ld if o.get("@type") == "Restaurant"]
+            assert rest, f"no Restaurant JSON-LD: {ld}"
+            assert rest[0].get("url") == SITE + "/" and rest[0].get("geo"), rest[0]
+            h1 = page.locator("h1")
+            assert h1.count() == 1 and h1.first.is_visible() and h1.first.inner_text().strip(), f"{h1.count()} h1"
+            page.context.close()
+
+        @check("11. /favicon.ico returns 200")
+        def _():
+            assert (s := get(base + "/favicon.ico")[0]) == 200, f"HTTP {s}"
+
+        # 12. Mobile action bar
+        for path in ("/", "/about"):
+            @check(f"12. action bar on {path}: visible at 390px with 5 links, hidden at 1366px, not covering the footer")
+            def _(path=path):
+                page = new_page()
+                page.goto(base + path, wait_until="networkidle")
+                bar = page.locator(".action-bar")
+                assert bar.is_visible(), "action bar hidden at 390px"
+                hrefs = bar.locator("a").evaluate_all("els => els.map(a => a.getAttribute('href'))")
+                assert len(hrefs) == 5, hrefs
+                for want, got in zip(ACTION_BAR, hrefs):
+                    ok = got.startswith(want) and len(got) > len(want) if want.endswith("text=") else got == want
+                    assert ok, f"{got!r} != {want!r}"
+                small = bar.locator("a").evaluate_all("els => els.filter(a => a.offsetHeight < 44 || a.offsetWidth < 44 || !a.getAttribute('aria-label')).length")
+                assert not small, f"{small} links under 44px or without aria-label"
+                page.evaluate("async () => { document.documentElement.style.scrollBehavior = 'auto'; for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, document.body.scrollHeight); }")
+                page.wait_for_timeout(500)
+                last_bottom, bar_top = page.evaluate("""() => {
+                    const els = [...document.querySelector('footer').querySelectorAll('*')].filter(e => e.offsetHeight);
+                    return [Math.max(...els.map(e => e.getBoundingClientRect().bottom)), document.querySelector('.action-bar').getBoundingClientRect().top];
+                }""")
+                assert last_bottom <= bar_top + 0.5, f"footer content bottom {last_bottom} > bar top {bar_top}"
+                page.context.close()
+                page = new_page(DESKTOP)
+                page.goto(base + path, wait_until="networkidle")
+                assert not page.locator(".action-bar").is_visible(), "action bar visible at 1366px"
+                page.context.close()
 
         # 10. SEO facts + throttled mobile timings (recorded, never fail)
         baseline = {}
