@@ -26,8 +26,25 @@
   "functions": {
     "api/optimize-image.js": {
       "maxDuration": 60
+    },
+    "api/menu-page.js": {
+      "includeFiles": "menu.html",
+      "maxDuration": 10
     }
   },
+  "redirects": [
+    {
+      "source": "/menu",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/menu-page"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -68,15 +85,6 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

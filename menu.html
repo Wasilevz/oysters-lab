@@ -853,6 +853,14 @@ function renderAll() {
     else scrollActiveFoodTabIntoView();
 }
 
+// То же, что renderAll, но разметка уже пришла с сервером: не перерисовываем, только оживляем.
+function hydrateAll() {
+    updateTabFades($('food-tabs'));
+    updateFoodCategoryFromScroll();
+    if (currentSection === 'oysters') showOyster(pickOysterId(), { replaceHash: false });
+    else scrollActiveFoodTabIntoView();
+}
+
 async function fetchJson(path, signal) {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
         headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
@@ -865,6 +873,17 @@ async function fetchJson(path, signal) {
 // Стратегия stale-while-revalidate: показываем меню из кэша мгновенно,
 // а свежие данные подтягиваем в фоне и перерисовываем только если что-то изменилось.
 async function loadData({ force = false } = {}) {
+    // Меню уже отрисовано сервером (api/menu-page.js) и данные вложены в страницу — второй запрос не нужен.
+    const ssr = !force && $('menu-data');
+    if (ssr) {
+        try {
+            const d = JSON.parse(ssr.textContent);
+            ssr.remove();
+            applyData(d.oysters, d.categories, d.items);
+            if (currentLang === 'ru') hydrateAll(); else renderAll();
+            return;
+        } catch (e) { console.error('Битые данные меню в странице:', e); }
+    }
     let hadCache = false;
     if (!force) {
         try {
