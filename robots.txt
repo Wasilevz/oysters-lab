@@ -3,4 +3,4 @@ Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://oysters-lab.com/sitemap.xml
+Sitemap: https://www.oysters-lab.com/sitemap.xml
