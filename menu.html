@@ -59,6 +59,16 @@
     }
     </script>
     <style>
+        /* Пока веб-шрифты грузятся, текст рисуется системными шрифтами, подогнанными по метрикам
+           (size-adjust и т.п.), чтобы после подмены (display=swap) вёрстка не прыгала.
+           local() берёт одно начертание, поэтому жирное и курсив — отдельными правилами.
+           В DM Sans нет кириллицы — подгоняем только латиницу. */
+        @font-face { font-family: 'DM Sans Fallback'; src: local('Arial'), local('ArialMT'); font-weight: 400 500; size-adjust: 92.5%; ascent-override: 107%; descent-override: 33.5%; line-gap-override: 0%; unicode-range: U+0000-024F; }
+        @font-face { font-family: 'DM Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 600 700; size-adjust: 92.5%; ascent-override: 107%; descent-override: 33.5%; line-gap-override: 0%; unicode-range: U+0000-024F; }
+        @font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman'), local('TimesNewRomanPSMT'); font-weight: 400 500; size-adjust: 94.3%; ascent-override: 97.6%; descent-override: 30.8%; line-gap-override: 0%; }
+        @font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'); font-weight: 600 700; size-adjust: 89.4%; ascent-override: 102.9%; descent-override: 32.4%; line-gap-override: 0%; }
+        @font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'); font-weight: 400 500; font-style: italic; size-adjust: 89.1%; ascent-override: 103.3%; descent-override: 32.5%; line-gap-override: 0%; }
+        @font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman Bold Italic'), local('TimesNewRomanPS-BoldItalicMT'); font-weight: 600 700; font-style: italic; size-adjust: 86%; ascent-override: 107%; descent-override: 33.7%; line-gap-override: 0%; }
         :root {
             --bg:        #070b11;
             --bg-card:   #0d131b;
@@ -89,8 +99,8 @@
             --shell-w:   480px;
             --gutter:    16px;
             --ease:      cubic-bezier(0.22,1,0.36,1);
-            --serif:     'Cormorant Garamond', 'Times New Roman', serif;
-            --sans:      'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --serif:     'Cormorant Garamond', 'Cormorant Fallback', 'Times New Roman', serif;
+            --sans:      'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -318,7 +328,7 @@
         .section-eyebrow { display: flex; align-items: center; gap: 10px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
         .section-eyebrow::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-line), transparent); }
         .section-title { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1.05; letter-spacing: 0.005em; }
-        .section-subtitle { font-size: var(--fs-sm); color: var(--muted); margin-top: 6px; line-height: 1.55; max-width: 52ch; }
+        .section-subtitle { font-size: var(--fs-sm); color: var(--muted); margin-top: 6px; line-height: 1.55; max-width: 34.8em; /* =52ch в DM Sans, но не зависит от того, загрузился ли шрифт */ }
 
         .dish-grid { padding: 0 var(--gutter); display: grid; gap: 10px; }
         .dish-card {
@@ -396,7 +406,11 @@
         /* ─── STATES ─── */
         .skeleton { background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 37%, var(--surface) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: var(--radius-sm); }
         @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
-        .skeleton-wrap { padding: 20px var(--gutter); display: grid; gap: 10px; }
+        .skeleton-wrap { padding: 20px var(--gutter); display: grid; gap: 10px; align-content: start; }
+        /* Пока меню не загрузилось (запасной путь без серверной отрисовки), держим под ним экран места,
+           чтобы блок «Приходите к нам» и футер не появлялись наверху и потом не уезжали вниз. */
+        #food-cards-container:empty, #cards-container:empty, .skeleton-wrap { min-height: 100vh; }
+        .tabs:empty { min-height: 58px; } /* высота полосы с вкладками (40 + отступы) */
         .skel-row { display: flex; gap: 14px; padding: 12px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-card); }
         .skel-row .skeleton:first-child { width: 96px; height: 96px; flex-shrink: 0; }
         .skel-lines { flex: 1; display: grid; gap: 8px; align-content: start; padding-top: 4px; }
