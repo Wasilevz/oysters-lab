@@ -9,17 +9,55 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Oyster's LAB">
-    <title>Oyster's LAB — Гастрономический гид</title>
-    <meta name="description" content="Меню ресторана Oyster's LAB: устрицы со всего мира, морепродукты и авторские блюда. Вкусовые профили, происхождение и интересные факты.">
+    <title>Устрицы в Кишинёве — меню и цены | Oyster's LAB</title>
+    <meta name="description" content="Меню и цены Oyster's LAB: 12 сортов устриц из Франции и Ирландии, морепродукты и авторские блюда. Доставка по Кишинёву. Ул. Бернардацци 64.">
+    <link rel="canonical" href="https://www.oysters-lab.com/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Oyster's LAB — Гастрономический гид">
-    <meta property="og:description" content="Устрицы, морепродукты и авторские блюда. Меню на русском, румынском и английском.">
+    <meta property="og:title" content="Устрицы в Кишинёве — меню и цены | Oyster's LAB">
+    <meta property="og:description" content="12 сортов устриц из Франции и Ирландии, морепродукты и авторские блюда. Доставка по Кишинёву. Ул. Бернардацци 64.">
+    <meta property="og:url" content="https://www.oysters-lab.com/">
+    <meta property="og:image" content="https://www.oysters-lab.com/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="ro_RO">
+    <meta property="og:locale:alternate" content="en_US">
     <meta property="og:site_name" content="Oyster's LAB">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b11'/%3E%3Cpath d='M32 13c-11 0-19 8.5-19 19 0 9 7 17 19 19 12-2 19-10 19-19 0-10.5-8-19-19-19z' fill='none' stroke='%23d4b062' stroke-width='3'/%3E%3Cpath d='M22 34c3-5 7-7 10-7s7 2 10 7' fill='none' stroke='%23d4b062' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='36' r='3.5' fill='%23e8cc8a'/%3E%3C/svg%3E">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b11'/%3E%3Cpath d='M32 13c-11 0-19 8.5-19 19 0 9 7 17 19 19 12-2 19-10 19-19 0-10.5-8-19-19-19z' fill='none' stroke='%23d4b062' stroke-width='3'/%3E%3Cpath d='M22 34c3-5 7-7 10-7s7 2 10 7' fill='none' stroke='%23d4b062' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='36' r='3.5' fill='%23e8cc8a'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://lgtgzazoqzenedgzbzmf.supabase.co" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Oyster's LAB",
+      "url": "https://www.oysters-lab.com/",
+      "hasMenu": "https://www.oysters-lab.com/",
+      "image": "https://www.oysters-lab.com/og.jpg",
+      "telephone": "+37376870870",
+      "priceRange": "$$",
+      "servesCuisine": ["Seafood", "French", "Oysters"],
+      "acceptsReservations": true,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Strada Alexandru Bernardazzi 64",
+        "addressLocality": "Chișinău",
+        "addressCountry": "MD"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 47.0162193, "longitude": 28.8278891 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "12:00", "closes": "22:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "11:00", "closes": "22:00" }
+      ],
+      "sameAs": ["https://www.instagram.com/oysters_lab/"]
+    }
+    </script>
     <style>
         :root {
             --bg:        #070b11;
@@ -115,9 +153,13 @@
             border: 1px solid var(--gold-line);
         }
         .brand-text { min-width: 0; }
-        .brand h1 {
-            font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1;
+        .brand-name {
+            display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1;
             letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+        }
+        .page-h1 {
+            position: relative; z-index: 1; padding: 2px var(--gutter) 10px; text-align: center;
+            font-size: var(--fs-xs); font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
         }
         .brand p {
             font-size: 0.625rem; color: var(--sea); letter-spacing: 0.22em;
@@ -452,7 +494,7 @@
             <a class="brand" href="#" id="brandLink" aria-label="Oyster's LAB">
                 <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
                 <span class="brand-text">
-                    <h1>Oyster's LAB</h1>
+                    <span class="brand-name">Oyster's LAB</span>
                     <p>from the seabed</p>
                 </span>
             </a>
@@ -471,6 +513,7 @@
     </header>
 
     <main id="main-content" tabindex="-1">
+        <h1 class="page-h1" data-t="h1">Устрицы и морепродукты в Кишинёве</h1>
         <div id="section-food">
             <div class="tabs-wrapper">
                 <div class="tabs" id="food-tabs" role="group" aria-label="Категории меню"></div>
@@ -546,7 +589,7 @@ const UI = {
         unavailable: 'Нет в наличии',
         prev: 'Назад', next: 'Далее', back_top: 'Наверх', close: 'Закрыть',
         prices_note: 'Цены указаны в молдавских леях (MDL).',
-        title: 'Oyster\'s LAB — Гастрономический гид',
+        title: "Устрицы в Кишинёве — меню и цены | Oyster's LAB", h1: 'Устрицы и морепродукты в Кишинёве',
         nav_about: 'О нас', promo_t: 'Доставка по Кишинёву', promo_s: 'Устрицы открываем и везём на льду · бесплатно от 1000 MDL', visit_title: 'Приходите к нам', visit_addr: 'ул. Александру Бернардацци, 64', visit_city: 'Кишинёв · открыть в Google Maps', visit_hours: 'Пн–Пт 12–22 · Сб–Вс 11–22', visit_book: 'Столики лучше бронировать', visit_del: 'Доставка по всему Кишинёву', visit_del_sub: '100 MDL, бесплатно от 1000 MDL', about_link: 'О нас, доставка и как нас найти →',
     },
     ro: {
@@ -566,7 +609,7 @@ const UI = {
         unavailable: 'Indisponibil',
         prev: 'Înapoi', next: 'Înainte', back_top: 'Sus', close: 'Închide',
         prices_note: 'Prețurile sunt indicate în lei moldovenești (MDL).',
-        title: 'Oyster\'s LAB — Ghid gastronomic',
+        title: "Stridii în Chișinău — meniu și prețuri | Oyster's LAB", h1: 'Stridii și fructe de mare în Chișinău',
         nav_about: 'Despre noi', promo_t: 'Livrare în Chișinău', promo_s: 'Deschidem stridiile și le aducem pe gheață · gratuit de la 1000 MDL', visit_title: 'Veniți la noi', visit_addr: 'str. Alexandru Bernardazzi, 64', visit_city: 'Chișinău · deschide în Google Maps', visit_hours: 'Lu–Vi 12–22 · Sâ–Du 11–22', visit_book: 'Mesele e mai bine să le rezervați', visit_del: 'Livrare în tot Chișinăul', visit_del_sub: '100 MDL, gratuit de la 1000 MDL', about_link: 'Despre noi, livrare și cum ne găsiți →',
     },
     en: {
@@ -586,7 +629,7 @@ const UI = {
         unavailable: 'Unavailable',
         prev: 'Previous', next: 'Next', back_top: 'Back to top', close: 'Close',
         prices_note: 'Prices are in Moldovan lei (MDL).',
-        title: 'Oyster\'s LAB — Gastronomic Guide',
+        title: "Oysters in Chișinău — menu and prices | Oyster's LAB", h1: 'Oysters and seafood in Chișinău',
         nav_about: 'About', promo_t: 'Delivery in Chișinău', promo_s: 'Oysters opened and delivered on ice · free from 1000 MDL', visit_title: 'Come and visit', visit_addr: '64 Alexandru Bernardazzi St.', visit_city: 'Chișinău · open in Google Maps', visit_hours: 'Mon–Fri 12–22 · Sat–Sun 11–22', visit_book: 'Booking a table is recommended', visit_del: 'Delivery across Chișinău', visit_del_sub: '100 MDL, free from 1000 MDL', about_link: 'About us, delivery and how to find us →',
     }
 };
@@ -1013,7 +1056,7 @@ function renderFoodCards() {
                     aria-label="${esc(name)}, ${formatPrice(item.price)} MDL${unavailable ? ', ' + esc(t.unavailable) : ''}. ${esc(t.view_dish)}">
                     <span class="dish-thumb" aria-hidden="true">
                         ${badge && !unavailable ? `<span class="dish-badge">${esc(badge)}</span>` : ''}
-                        ${img ? imgTag(img, 256, '') : ICONS.plate}
+                        ${img ? imgTag(img, 256, name) : ICONS.plate}
                     </span>
                     <span class="dish-content" aria-hidden="true">
                         <span class="dish-top">
