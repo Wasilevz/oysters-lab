@@ -5,7 +5,7 @@
 
 Never logs in, never sends anything but GET. Exit code 0 = all checks passed.
 """
-import argparse, json, os, re, sys, threading, traceback, urllib.request
+import argparse, html, json, os, re, subprocess, sys, threading, traceback, urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
@@ -50,8 +50,29 @@ def get(url, headers=None):
         return e.code, e.headers.get("content-type", ""), ""
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def render_menu(host, fail=False):
+    """Run api/menu-page.js (what Vercel serves at /) through tests/render-menu.mjs -> (status line, html)."""
+    out = subprocess.run(["node", os.path.join(ROOT, "tests", "render-menu.mjs"), host] + (["--fail"] if fail else []),
+                         capture_output=True, check=True, timeout=30, cwd=ROOT).stdout.decode("utf-8")
+    head, _, page = out.partition("\n")
+    return head, page
+
+
 class CleanUrls(SimpleHTTPRequestHandler):
-    """Minimal stand-in for Vercel cleanUrls: /about -> about.html."""
+    """Minimal stand-in for Vercel: / -> api/menu-page.js (vercel.json rewrite), cleanUrls /about -> about.html."""
+    def do_GET(self):
+        if urlparse(self.path).path != "/":
+            return super().do_GET()
+        body = render_menu(self.headers["Host"])[1].encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def translate_path(self, path):
         p = super().translate_path(path)
         return p + ".html" if not os.path.exists(p) and os.path.exists(p + ".html") else p
@@ -75,7 +96,7 @@ def main():
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--share", help="Vercel _vercel_share token for a protected preview")
     args = ap.parse_args()
-    base = serve_local(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) if args.local else (args.base or "").rstrip("/")
+    base = serve_local(ROOT) if args.local else (args.base or "").rstrip("/")
     if not base:
         ap.error("--base or --local is required")
     origin = urlparse(base).netloc
@@ -240,15 +261,16 @@ def main():
                 assert not problems, "; ".join(problems)
                 page.context.close()
 
-        # 7. Horizontal scroll at 390px
-        for path in ("/", "/about"):
-            @check(f"7. no horizontal scroll at 390px on {path}")
+        # 7. Horizontal scroll at 320px and 390px
+        for path in ("/", "/#" + oysters[0]["id"], "/about"):
+            @check(f"7. no horizontal scroll at 320px and 390px on {path}")
             def _(path=path):
-                page = new_page()
-                page.goto(base + path, wait_until="networkidle")
-                sw, cw = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
-                assert sw <= cw, f"scrollWidth {sw} > clientWidth {cw}"
-                page.context.close()
+                for width in (320, 390):
+                    page = new_page({"width": width, "height": 800})
+                    page.goto(base + path, wait_until="networkidle")
+                    sw, cw = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+                    assert sw <= cw, f"{width}px: scrollWidth {sw} > clientWidth {cw}"
+                    page.context.close()
 
         # 8. Images on /
         @check("8. images on / load" + ("" if is_local else " via /_vercel/image"))
@@ -332,7 +354,55 @@ def main():
                 assert not page.locator(".action-bar").is_visible(), "action bar visible at 1366px"
                 page.context.close()
 
-        # 10. SEO facts + throttled mobile timings (recorded, never fail)
+        # 13. Server-rendered menu (api/menu-page.js behind the / rewrite)
+        @check("13. raw HTML of / (no JS) has every visible dish, every oyster with origin and facts, and the hydration JSON")
+        def _():
+            status, _, raw = get(base + "/")
+            assert status == 200, f"HTTP {status}"
+            text = re.sub(r"<[^>]+>", "", html.unescape(raw))
+            ru = lambda v: v.get("ru") if isinstance(v, dict) else v
+            want = [ru(i["name"]) for i in visible] + [o["name"] for o in oysters]
+            want += [ru((o.get("origin") or {}).get("place")) for o in oysters]
+            want += [re.sub(r"<[^>]+>", "", f) for o in oysters for f in ((o.get("facts") or {}).get("ru") or [])[:1]]
+            missing = [w for w in want if w and w not in text]
+            assert not missing, f"not in raw HTML: {missing[:5]} ({len(missing)} total)"
+            cards = raw[:raw.rfind("<script")].count('class="dish-card')  # markup only, not the client's JS template
+            assert cards == len(visible), f"{cards} dish cards in raw HTML, {len(visible)} visible"
+            assert 'id="menu-data"' in raw, "no embedded menu JSON"
+            if not is_local:
+                assert "/_vercel/image?url=" in raw, "server-rendered images do not use /_vercel/image"
+
+        @check("13. / hydrates the server-rendered menu: no Supabase menu fetch, no duplicate cards, dish sheet opens")
+        def _():
+            page, fetched = new_page(), []
+            page.on("request", lambda r: fetched.append(r.url) if "/rest/v1/" in r.url else None)
+            open_menu(page)
+            assert not fetched, f"client fetched menu data again: {fetched}"
+            ids = page.eval_on_selector_all("#food-cards-container .dish-card", "els => els.map(e => e.dataset.id)")
+            assert len(ids) == len(set(ids)) == len(visible), f"{len(ids)} cards, {len(set(ids))} unique, {len(visible)} visible"
+            assert page.locator("#menu-data").count() == 0, "menu JSON not consumed"
+            page.locator("#food-cards-container .dish-card").first.click()
+            expect(page.locator("#dishSheet")).to_be_visible()
+            assert page.locator("#sheetName").inner_text().strip(), "dish sheet without a name"
+            page.context.close()
+
+        @check("13. fallback: Supabase down -> api/menu-page.js returns plain menu.html, not edge-cached")
+        def _():
+            head, body = render_menu("127.0.0.1", fail=True)
+            assert head == "200 public, max-age=0, must-revalidate", head
+            with open(os.path.join(ROOT, "menu.html"), encoding="utf-8", newline="") as f:
+                assert body == f.read(), "fallback body differs from menu.html"
+
+        if is_local:
+            @check("13. fallback page (/menu = plain menu.html) still loads the menu client-side")
+            def _():
+                page = new_page()
+                page.goto(base + "/menu", wait_until="networkidle")
+                page.wait_for_selector("#food-cards-container .dish-card")
+                assert page.locator("#food-cards-container .dish-card").count() == len(visible)
+                page.context.close()
+
+        # 10. SEO facts (recorded) + 14. throttled mobile timings: CLS < 0.1 on / and /about, LCP on / <= 3000 ms
         baseline = {}
         for path in ("/", "/about"):
             page = new_page()
@@ -356,26 +426,37 @@ def main():
                 };
             }""")
             page.context.close()
-            page = new_page()
-            page.add_init_script("""
-                window.__perf = {cls: 0};
-                new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.name === 'first-contentful-paint') __perf.fcp = e.startTime; })).observe({type: 'paint', buffered: true});
-                new PerformanceObserver(l => l.getEntries().forEach(e => { __perf.lcp = e.startTime; })).observe({type: 'largest-contentful-paint', buffered: true});
-                new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) __perf.cls += e.value; })).observe({type: 'layout-shift', buffered: true});
-            """)
-            cdp = page.context.new_cdp_session(page)
-            cdp.send("Network.enable")
-            cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150,
-                     "downloadThroughput": 1.6 * 1024 * 1024 / 8, "uploadThroughput": 750 * 1024 / 8})
-            cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
-            page.goto(base + path, wait_until="load", timeout=90000)
-            page.wait_for_timeout(3000)
-            perf = page.evaluate("__perf")
-            baseline[path]["mobile_throttled_ms"] = {k: round(perf[k], 3 if k == "cls" else None) if k in perf else None for k in ("fcp", "lcp", "cls")}
-            page.context.close()
+            runs = []
+            for _ in range(3):
+                page = new_page()
+                page.add_init_script("""
+                    window.__perf = {cls: 0};
+                    new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.name === 'first-contentful-paint') __perf.fcp = e.startTime; })).observe({type: 'paint', buffered: true});
+                    new PerformanceObserver(l => l.getEntries().forEach(e => { __perf.lcp = e.startTime; })).observe({type: 'largest-contentful-paint', buffered: true});
+                    new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) __perf.cls += e.value; })).observe({type: 'layout-shift', buffered: true});
+                """)
+                cdp = page.context.new_cdp_session(page)
+                cdp.send("Network.enable")
+                cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
+                cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 150,
+                         "downloadThroughput": 1.6 * 1024 * 1024 / 8, "uploadThroughput": 750 * 1024 / 8})
+                cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+                page.goto(base + path, wait_until="networkidle", timeout=90000)
+                page.wait_for_timeout(2000)
+                runs.append(page.evaluate("__perf"))
+                page.context.close()
+            worst = {k: round(max(r.get(k, 0) for r in runs), 3 if k == "cls" else None) for k in ("fcp", "lcp", "cls")}
+            baseline[path]["mobile_throttled_max_of_3"] = worst
+
+            @check(f"14. throttled 390px, max of 3 runs on {path}: CLS < 0.1" + ("" if is_local or path != "/" else ", LCP <= 3000 ms"))
+            def _(path=path, worst=worst):
+                assert worst["cls"] < 0.1, f"CLS {worst['cls']} ({worst})"
+                # Locally / runs node + Supabase on every request (no edge cache, no image optimizer): LCP is not meaningful.
+                if path == "/" and not is_local:
+                    assert worst["lcp"] <= 3000, f"LCP {worst['lcp']} ms ({worst})"
         browser.close()
 
-    print("\nSEO / perf baseline (recorded, not asserted):")
+    print("\nSEO facts and throttled timings (CLS/LCP asserted in check 14):")
     print(json.dumps(baseline, ensure_ascii=False, indent=2))
     if KNOWN:
         print("\nKnown issues (not failed):\n  " + "\n  ".join(sorted(KNOWN)))
