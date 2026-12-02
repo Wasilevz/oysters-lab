@@ -236,10 +236,14 @@
         .foot-links a:hover { color: var(--gold-light); }
 
         /* Мобильная панель действий */
-        .action-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        .action-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
             background: rgba(7,11,17,0.94); border-top: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-        .action-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; border-radius: 14px; text-decoration: none; font-size: .72rem; font-weight: 700; color: var(--text-sec); background: var(--surface); border: 1px solid var(--line); }
+            display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+        .action-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; min-width: 0; white-space: nowrap; border-radius: 14px; text-decoration: none; font-size: .68rem; font-weight: 700; color: var(--text-sec); background: var(--surface); border: 1px solid var(--line); }
+        .action-bar span[data-icon] { display: inline-flex; }
+        /* Мессенджеры в блоке брони */
+        .msg-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .panel .msg-row .btn { margin-top: 0; flex-direction: column; gap: 4px; min-height: 56px; padding: 0 6px; border-radius: 14px; font-size: .8rem; }
         .action-bar a.primary { background: var(--gold); color: #14100a; border-color: var(--gold); }
 
         .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -260,8 +264,6 @@
             .panel .btn { align-self: flex-start; }
             .sec-title { max-width: 30ch; }
             .pr { padding: 16px 18px; }
-            body { padding-bottom: 0; }
-            .action-bar { display: none; }
             .btn.top-menu-link { display: inline-flex; min-height: 40px; padding: 0 16px; font-size: .85rem; }
             .hero { padding: 72px 0 0; }
             .hero-grid { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 48px; }
@@ -273,6 +275,11 @@
             .find-grid { grid-template-columns: 1.2fr .8fr; }
             .map { aspect-ratio: auto; min-height: 380px; }
         }
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; }
+            .action-bar { display: none; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -430,6 +437,11 @@
                 <h3 data-t="book_title">Лучше забронировать заранее</h3>
                 <p data-t="book_p">Позвоните нам — подберём удобное время и столик.</p>
                 <a class="btn btn-gold" href="tel:+37376870870" data-icon-before="phone"><span data-t="cta_book">Забронировать</span></a>
+                <div class="msg-row">
+                    <a class="btn btn-ghost wa-link" href="https://wa.me/37376870870?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20Oyster's%20Lab%20%D0%BD%D0%B0%20%E2%80%A6%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%2C%20%D0%B4%D0%B0%D1%82%D0%B0%20%D0%B8%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20%E2%80%A6" target="_blank" rel="noopener" data-icon-before="wa" aria-label="Забронировать столик через WhatsApp" data-t-aria="ab_wa_aria"><span>WhatsApp</span></a>
+                    <a class="btn btn-ghost" href="https://t.me/+37376870870" target="_blank" rel="noopener" data-icon-before="tg" aria-label="Написать в Telegram" data-t-aria="ab_tg_aria"><span>Telegram</span></a>
+                    <a class="btn btn-ghost" href="viber://chat?number=%2B37376870870" data-icon-before="viber" aria-label="Написать в Viber" data-t-aria="ab_viber_aria"><span>Viber</span></a>
+                </div>
             </div>
             <div class="panel reveal">
                 <div class="photo placeholder" data-slot="events"></div>
@@ -484,10 +496,12 @@
     </div>
 </footer>
 
-<nav class="action-bar" aria-label="Быстрые действия">
-    <a class="primary" href="tel:+37376870870"><span data-icon="phone" aria-hidden="true"></span><span data-t="ab_call">Позвонить</span></a>
-    <a href="/"><span data-icon="menu" aria-hidden="true"></span><span data-t="nav_menu">Меню</span></a>
-    <a href="#find"><span data-icon="route" aria-hidden="true"></span><span data-t="ab_route">Маршрут</span></a>
+<nav class="action-bar" aria-label="Быстрые действия" data-t-aria="ab_nav">
+    <a class="primary" href="tel:+37376870870" aria-label="Позвонить: 076 870 870" data-t-aria="ab_call_aria"><span data-icon="phone" aria-hidden="true"></span><span data-t="ab_call">Позвонить</span></a>
+    <a class="wa-link" href="https://wa.me/37376870870?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B2%20Oyster's%20Lab%20%D0%BD%D0%B0%20%E2%80%A6%20%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%2C%20%D0%B4%D0%B0%D1%82%D0%B0%20%D0%B8%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20%E2%80%A6" target="_blank" rel="noopener" aria-label="Забронировать столик через WhatsApp" data-t-aria="ab_wa_aria"><span data-icon="wa" aria-hidden="true"></span><span>WhatsApp</span></a>
+    <a href="https://t.me/+37376870870" target="_blank" rel="noopener" aria-label="Написать в Telegram" data-t-aria="ab_tg_aria"><span data-icon="tg" aria-hidden="true"></span><span>Telegram</span></a>
+    <a href="viber://chat?number=%2B37376870870" aria-label="Написать в Viber" data-t-aria="ab_viber_aria"><span data-icon="viber" aria-hidden="true"></span><span>Viber</span></a>
+    <a href="/about#delivery" aria-label="Доставка: условия и цены" data-t-aria="ab_del_aria"><span data-icon="truck" aria-hidden="true"></span><span data-t="ab_del">Доставка</span></a>
 </nav>
 
 <script>
@@ -510,6 +524,9 @@ const ICONS = {
     calendar: S('<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', 18),
     shield: S('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>'),
     check: S('<path d="M20 6L9 17l-5-5"/>', 16, 2),
+    wa: S('<path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1112 20.5a8.5 8.5 0 01-4.2-1.1z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l.9-1.6-2.2-1-1 .9a4 4 0 01-2.5-2.5l.9-1-1-2.2z"/>', 18),
+    tg: S('<path d="M21.5 4L2.5 11.3l6 2.2L18 7l-7.2 8.1L17 20z"/><path d="M8.5 13.5V19l2.8-3.2"/>', 18),
+    viber: S('<path d="M12 3c5.2 0 8.5 2.6 8.5 7.7S17.2 18.4 12 18.4c-.7 0-1.4 0-2-.1L7 21v-3.4c-2.4-1.3-3.5-3.6-3.5-6.9C3.5 5.6 6.8 3 12 3z"/><path d="M9.5 7.8c0 3 2 5.2 5 5.4l.8-1.2-1.6-.9-.7.6a3 3 0 01-1.6-1.7l.6-.7-.8-1.6z"/>', 18),
     route: S('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 000-7h-9a3.5 3.5 0 010-7H16"/>', 18),
     chev: S('<path d="M9 6l6 6-6 6"/>', 18, 2),
     instagram: S('<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>', 18)
@@ -524,6 +541,7 @@ const T = {
     ru: {
         wd: 'Понедельник – пятница', we: 'Суббота – воскресенье',
         open_now: 'Открыто сейчас · до {t}', closed_now: 'Закрыто · откроемся {d} в {t}', today: 'сегодня', tomorrow: 'завтра',
+        wa_text: "Здравствуйте! Хочу забронировать столик в Oyster's Lab на … человек, дата и время: …",
         days: ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'], title: 'Oyster\'s LAB — французские устрицы в Кишинёве · доставка'
     },
     ro: {
@@ -551,7 +569,9 @@ const T = {
         ev_eyebrow: 'Evenimente', ev_title: 'Bar de stridii la sărbătoarea voastră', ev_p: 'Zi de naștere, nuntă, petrecere corporativă — aducem stridii și un maestru care le deschide în fața oaspeților. Povestiți-ne despre eveniment și calculăm totul.', cta_event: 'Discutăm evenimentul',
         find_eyebrow: 'Cum ne găsiți', find_title: 'Vă așteptăm în centrul Chișinăului', map_loading: 'Harta se încarcă…',
         addr_full: 'str. Alexandru Bernardazzi, 64', addr_city: 'Chișinău, Moldova', cta_route: 'Traseu',
-        foot_addr: 'str. Alexandru Bernardazzi, 64, Chișinău', ab_call: 'Sunați', ab_route: 'Traseu',
+        foot_addr: 'str. Alexandru Bernardazzi, 64, Chișinău', ab_call: 'Sunați', ab_route: 'Traseu', ab_del: 'Livrare', ab_nav: 'Acțiuni rapide',
+        ab_call_aria: 'Sunați: 076 870 870', ab_wa_aria: 'Rezervați o masă prin WhatsApp', ab_tg_aria: 'Scrieți-ne pe Telegram', ab_viber_aria: 'Scrieți-ne pe Viber', ab_del_aria: 'Livrare: condiții și prețuri',
+        wa_text: "Bună ziua! Aș dori să rezerv o masă la Oyster's Lab pentru … persoane, data și ora: …",
         wd: 'Luni – vineri', we: 'Sâmbătă – duminică',
         open_now: 'Deschis acum · până la {t}', closed_now: 'Închis · deschidem {d} la {t}', today: 'azi', tomorrow: 'mâine',
         days: ['Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă','Duminică'], title: 'Oyster\'s LAB — stridii franțuzești în Chișinău · livrare'
@@ -581,7 +601,9 @@ const T = {
         ev_eyebrow: 'Events', ev_title: 'An oyster bar at your celebration', ev_p: 'Birthday, wedding, corporate party — we bring oysters and a shucker who opens them in front of your guests. Tell us about your event and we\'ll work out the details.', cta_event: 'Discuss your event',
         find_eyebrow: 'How to find us', find_title: 'In the centre of Chișinău', map_loading: 'Loading map…',
         addr_full: '64 Alexandru Bernardazzi St.', addr_city: 'Chișinău, Moldova', cta_route: 'Get directions',
-        foot_addr: '64 Alexandru Bernardazzi St., Chișinău', ab_call: 'Call', ab_route: 'Directions',
+        foot_addr: '64 Alexandru Bernardazzi St., Chișinău', ab_call: 'Call', ab_route: 'Directions', ab_del: 'Delivery', ab_nav: 'Quick actions',
+        ab_call_aria: 'Call: 076 870 870', ab_wa_aria: 'Book a table via WhatsApp', ab_tg_aria: 'Message us on Telegram', ab_viber_aria: 'Message us on Viber', ab_del_aria: 'Delivery: terms and prices',
+        wa_text: "Hello! I'd like to book a table at Oyster's Lab for … people, date and time: …",
         wd: 'Monday – Friday', we: 'Saturday – Sunday',
         open_now: 'Open now · until {t}', closed_now: 'Closed · opens {d} at {t}', today: 'today', tomorrow: 'tomorrow',
         days: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], title: 'Oyster\'s LAB — French oysters in Chișinău · delivery'
@@ -638,6 +660,8 @@ function setLang(l) {
         const v = T[l][k] ?? T.ru[k];
         if (v != null) el.innerHTML = v;
     });
+    document.querySelectorAll('[data-t-aria]').forEach(el => el.setAttribute('aria-label', T[l][el.dataset.tAria] ?? T.ru[el.dataset.tAria]));
+    document.querySelectorAll('.wa-link').forEach(a => { a.href = 'https://wa.me/37376870870?text=' + encodeURIComponent(T[l].wa_text); });
     renderStatus();
 }
 
@@ -689,6 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.photo.placeholder').forEach(el => { el.innerHTML = PLACEHOLDER; });
     // RU-тексты из разметки
     document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; if (T.ru[k] == null) T.ru[k] = el.innerHTML; });
+    document.querySelectorAll('[data-t-aria]').forEach(el => { const k = el.dataset.tAria; if (T.ru[k] == null) T.ru[k] = el.getAttribute('aria-label'); });
 
     document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
     setLang(detectLang());
