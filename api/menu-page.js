@@ -74,8 +74,8 @@ export default async function handler(req, res) {
     const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0];
     const data = await fetchData(html);
     const page = renderMenu(html, data, `${proto}://${req.headers.host}/`);
-    // Правки в админке видны в течение ~5 минут.
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+    // CDN держит страницу 5 минут (правки из админки видны через ~5 мин), браузер всегда спрашивает CDN.
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');
     return res.status(200).send(page);
   } catch (e) {
     console.error('[menu-page] fallback to client-side menu:', e && e.message);
