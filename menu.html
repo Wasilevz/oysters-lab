@@ -330,7 +330,7 @@
         .section-title { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1.05; letter-spacing: 0.005em; }
         .section-subtitle { font-size: var(--fs-sm); color: var(--muted); margin-top: 6px; line-height: 1.55; max-width: 34.8em; /* =52ch в DM Sans, но не зависит от того, загрузился ли шрифт */ }
 
-        .dish-grid { padding: 0 var(--gutter); display: grid; gap: 10px; }
+        .dish-grid { padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
         .dish-card {
             position: relative; display: flex; gap: 14px; align-items: flex-start; width: 100%; text-align: left;
             background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -354,7 +354,7 @@
         }
         .dish-content { flex: 1; min-width: 0; padding: 2px 2px 0 0; }
         .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .dish-name { font-size: var(--fs-base); font-weight: 600; line-height: 1.3; text-wrap: pretty; }
+        .dish-name { font-size: var(--fs-base); font-weight: 600; line-height: 1.3; text-wrap: pretty; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
         .dish-price { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--gold-light); line-height: 1.1; white-space: nowrap; flex-shrink: 0; }
         .dish-price small { font-family: var(--sans); font-size: 0.625rem; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; margin-left: 3px; }
         .dish-meta { display: flex; gap: 8px; align-items: center; margin-top: 4px; font-size: var(--fs-xs); color: var(--muted); }
