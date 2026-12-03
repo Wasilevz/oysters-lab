@@ -62,7 +62,7 @@ renderTabs(); renderCards(); renderFoodTabs(); renderFoodCards();`, sandbox, { t
     out = out.replace(re, (m, open, close) => open + els[id].innerHTML + close);
   }
   // Данные для клиента; "<" экранируем, чтобы текст из базы не закрыл тег </script>.
-  const json = JSON.stringify(data).replace(/</g, '\u003c');
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const at = out.lastIndexOf('<script>');
   return `${out.slice(0, at)}<script type="application/json" id="menu-data">${json}</script>\n${out.slice(at)}`;
 }
