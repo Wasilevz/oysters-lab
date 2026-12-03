@@ -755,8 +755,7 @@ function detectLang() {
     if (PATH_LANG) return PATH_LANG;
     const saved = storageGet(LANG_KEY);
     if (LANGS.includes(saved)) return saved;
-    const nav = (navigator.languages || [navigator.language || '']).map(l => String(l).slice(0, 2).toLowerCase());
-    for (const l of nav) { if (LANGS.includes(l)) return l; }
+    // Язык браузера не учитываем: иначе Google (en-US) видел бы / на английском. RO/EN живут на /ro и /en.
     return 'ru';
 }
 

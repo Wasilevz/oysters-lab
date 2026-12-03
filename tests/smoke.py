@@ -145,7 +145,7 @@ def main():
         browser = pw.chromium.launch(executable_path=CHROME, headless=not args.headed)
 
         def new_page(viewport=MOBILE):
-            ctx = browser.new_context(viewport=viewport, locale="ru-RU")  # ru locale -> site defaults to RU
+            ctx = browser.new_context(viewport=viewport, locale="en-US")  # / must stay RU even for an en-US browser (like Googlebot)
             if VERCEL_JWT:
                 ctx.add_cookies([{"name": "_vercel_jwt", "value": VERCEL_JWT, "domain": origin, "path": "/"}])
             page = ctx.new_page()

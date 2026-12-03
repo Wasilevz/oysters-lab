@@ -678,10 +678,7 @@ function setLang(l) {
 function detectLang() {
     const saved = storageGet(LANG_KEY);
     if (LANGS.includes(saved)) return saved;
-    for (const l of (navigator.languages || [navigator.language || ''])) {
-        const s = String(l).slice(0, 2).toLowerCase();
-        if (LANGS.includes(s)) return s;
-    }
+    // Язык браузера не учитываем, как и на главной: Google (en-US) должен видеть страницу на русском.
     return 'ru';
 }
 
