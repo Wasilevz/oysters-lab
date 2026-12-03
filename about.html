@@ -146,7 +146,7 @@
         .photo.placeholder svg { width: 34%; max-width: 140px; height: auto; opacity: .8; }
         .hero-photo { aspect-ratio: 4 / 3; }
         .hero-media { margin-top: 4px; }
-        @media (max-width: 759px) { .hero-media:not(.has-photo) { display: none; } }
+        /* Место под фото героя держим всегда: раньше блок появлялся после загрузки фото и сдвигал страницу (CLS 0.32). */
         .hero-badge { position: absolute; left: 14px; bottom: 14px; right: 14px; display: flex; gap: 10px; align-items: center;
             padding: 12px 14px; border-radius: 16px; background: rgba(7,11,17,0.78); border: 1px solid var(--line-2);
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
