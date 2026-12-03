@@ -218,7 +218,13 @@ def main():
                 seen = [state()]
                 assert seen[0][0] == "ru", f"initial lang {seen[0][0]}"
                 for lang in ("ro", "en", "ru"):
-                    page.click(f'.lang-btn[data-lang="{lang}"]')
+                    if path == "/about":  # the switcher navigates between /about, /ro/about, /en/about
+                        with page.expect_navigation(wait_until="networkidle"):
+                            page.click(f'.lang-btn[data-lang="{lang}"]')
+                        want = "/about" if lang == "ru" else f"/{lang}/about"
+                        assert urlparse(page.url).path == want, f"{page.url} after clicking {lang}"
+                    else:
+                        page.click(f'.lang-btn[data-lang="{lang}"]')
                     seen.append(state())
                     assert seen[-1][0] == lang, f"html lang {seen[-1][0]} after clicking {lang}"
                 texts = [s[1] for s in seen[:3]]
@@ -451,11 +457,11 @@ def main():
             page.context.close()
 
         # 16. Oyster pages
-        @check(f"16. {len(oysters)} oyster pages x RU/RO: 200, name in H1, self-canonical, hreflang, valid JSON-LD; linked from /")
+        @check(f"16. {len(oysters)} oyster pages x RU/RO/EN: 200, name in H1, self-canonical, hreflang, valid JSON-LD; linked from /, /ro, /en")
         def _():
             bad = []
             for o in oysters:
-                for prefix in ("", "/ro"):
+                for prefix in ("", "/ro", "/en"):
                     path = f"{prefix}/oysters/{o['id']}"
                     status, _, raw = get(base + path)
                     h1 = re.search(r"<h1>([^<]+)</h1>", raw)
@@ -467,12 +473,13 @@ def main():
                     except ValueError:
                         ld_ok = False
                     if status != 200 or not h1 or html.unescape(o["name"]) not in html.unescape(h1.group(1)) \
-                            or not canon or canon.group(1) != SITE + path or len(alts) != 3 or not ld_ok:
+                            or not canon or canon.group(1) != SITE + path or len(alts) != 4 or not ld_ok:
                         bad.append(f"{path}: {status} h1={h1 and h1.group(1)} canon={canon and canon.group(1)} alts={len(alts)} ld={ld_ok}")
             assert not bad, bad
-            home = get(base + "/")[2]
-            unlinked = [o["id"] for o in oysters if f'href="/oysters/{o["id"]}"' not in home]
-            assert not unlinked, f"no crawlable link on / to {unlinked}"
+            for prefix in ("", "/ro", "/en"):
+                home = get(base + (prefix or "/"))[2]
+                unlinked = [o["id"] for o in oysters if f'href="{prefix}/oysters/{o["id"]}"' not in home]
+                assert not unlinked, f"no crawlable link on {prefix or '/'} to {unlinked}"
 
         @check("16. oyster page: long text sections, no empty heading, unknown id -> 404")
         def _():
@@ -480,18 +487,24 @@ def main():
             heads = re.findall(r"<h2>([^<]*)</h2>\s*(?:</summary>\s*)?(</?[a-z]+)", raw)
             empty = [h for h, nxt in heads if nxt == "<h2" or nxt.startswith("</")]
             assert not empty, f"headings without content: {empty}"
-            for path in ("/oysters/no-such-oyster", "/ro/oysters/no-such-oyster"):
+            for path in ("/oysters/no-such-oyster", "/ro/oysters/no-such-oyster", "/en/oysters/no-such-oyster"):
                 assert (s := get(base + path)[0]) == 404, f"{path}: HTTP {s}"
 
         # 17. Articles
-        ARTICLES = ["/blog/dostavka-ustric-kishinev", "/blog/kak-est-ustricy", "/blog/vino-k-ustricam"]
+        ARTICLE_SETS = [  # the same article in ru, ro, en
+            ("/blog/dostavka-ustric-kishinev", "/ro/blog/livrare-stridii-chisinau", "/en/blog/oyster-delivery-chisinau"),
+            ("/blog/kak-est-ustricy", "/ro/blog/cum-se-mananca-stridiile", "/en/blog/how-to-eat-oysters"),
+            ("/blog/vino-k-ustricam", "/ro/blog/vin-la-stridii", "/en/blog/wine-with-oysters")]
+        ARTICLES = [p for s in ARTICLE_SETS for p in s]
         @check("17. articles: 200, one H1, self-canonical, Article JSON-LD")
         def _():
             bad = []
             for path in ARTICLES:
                 status, _, raw = get(base + path)
                 canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
-                if status != 200 or raw.count("<h1") != 1 or not canon or canon.group(1) != SITE + path or '"@type":"Article"' not in raw:
+                lang = path.split("/")[1] if path.startswith(("/ro/", "/en/")) else "ru"
+                if status != 200 or raw.count("<h1") != 1 or not canon or canon.group(1) != SITE + path or '"@type":"Article"' not in raw \
+                        or f'"inLanguage":"{lang}"' not in raw:
                     bad.append(f"{path}: {status}")
             assert not bad, bad
 
@@ -499,12 +512,12 @@ def main():
         @check("18. every sitemap.xml URL returns 200")
         def _():
             locs = re.findall(r"<loc>([^<]+)</loc>", get(base + "/sitemap.xml")[2])
-            assert len(locs) >= 3 + 1 + 2 * len(oysters) + len(ARTICLES), f"{len(locs)} URLs"
+            assert len(locs) >= 3 * (2 + len(oysters)) + len(ARTICLES), f"{len(locs)} URLs"
             bad = [f"{u}: {s}" for u in locs if (s := get(base + urlparse(u).path)[0]) != 200]
             assert not bad, bad
 
         # 19. New pages: no horizontal scroll at 320px, action bar
-        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}"] + ARTICLES
+        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}", f"/en/oysters/{oysters[1]['id']}", "/ro/about", "/en/about"] + ARTICLES
         @check("19. no horizontal scroll at 320px on oyster pages and articles; action bar with 5 links at 390px")
         def _():
             bad = []
@@ -518,14 +531,40 @@ def main():
                 page = new_page()
                 page.goto(base + path, wait_until="networkidle")
                 hrefs = page.locator(".action-bar a").evaluate_all("els => els.map(a => a.getAttribute('href'))")
-                if len(hrefs) != 5 or not page.locator(".action-bar").is_visible() or hrefs[0] != ACTION_BAR[0] or hrefs[4] != ACTION_BAR[4]:
+                prefix = path[:3] if path.startswith(("/ro/", "/en/")) else ""
+                if len(hrefs) != 5 or not page.locator(".action-bar").is_visible() or hrefs[0] != ACTION_BAR[0] or hrefs[4] != prefix + ACTION_BAR[4]:
                     bad.append(f"{path}: action bar {hrefs}")
                 page.context.close()
             assert not bad, bad
 
+        # 20. RO/EN pages: server-rendered in their language, full hreflang set, no Russian text leaking
+        ALT_SETS = [("/about", "/ro/about", "/en/about")] + ARTICLE_SETS + \
+            [(f"/oysters/{o['id']}", f"/ro/oysters/{o['id']}", f"/en/oysters/{o['id']}") for o in oysters]
+        @check(f"20. {2 * len(ALT_SETS)} RO/EN pages (about, articles, oysters): 200, html lang, self-canonical, hreflang ru/ro/en/x-default, one H1, no Cyrillic in visible text")
+        def _():
+            bad = []
+            for ru, ro, en in ALT_SETS:
+                want = {"ru": SITE + ru, "ro": SITE + ro, "en": SITE + en, "x-default": SITE + ru}
+                for lang, path in (("ro", ro), ("en", en)):
+                    status, _, raw = get(base + path)
+                    canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
+                    alts = dict(re.findall(hreflang_re, raw))
+                    # visible text: no head/scripts/styles/comments, no RU/RO/EN switcher, no tags/attributes
+                    body = re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->|<div class=\"lang-switch\".*?</div>", " ", raw[raw.find("<body"):], flags=re.S)
+                    cyr = re.findall(r"\S*[\u0400-\u04FF]+\S*", html.unescape(re.sub(r"<[^>]+>", " ", body)))
+                    problems = [f"HTTP {status}"] if status != 200 else []
+                    problems += [] if f'<html lang="{lang}">' in raw else ["html lang"]
+                    problems += [] if canon and canon.group(1) == SITE + path else [f"canonical {canon and canon.group(1)}"]
+                    problems += [] if alts == want else [f"hreflang {alts}"]
+                    problems += [] if len(re.findall(r"<h1[\s>]", raw)) == 1 else ["H1 count"]
+                    problems += [f"Cyrillic {cyr[:3]}"] if cyr else []
+                    if problems:
+                        bad.append(f"{path}: {', '.join(problems)}")
+            assert not bad, bad
+
         # 10. SEO facts (recorded) + 14. throttled mobile timings: CLS < 0.1 on / and /about, LCP on / <= 3000 ms
         baseline = {}
-        for path in ("/", "/about", NEW_PAGES[0], ARTICLES[1]):
+        for path in ("/", "/about", NEW_PAGES[0], ARTICLES[1], "/en/about", NEW_PAGES[2]):
             page = new_page()
             page.goto(base + path, wait_until="networkidle")
             baseline[path] = page.evaluate("""() => {
