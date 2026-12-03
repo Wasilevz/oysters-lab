@@ -88,7 +88,7 @@ async function loadArticle(id, lang) {
 // JSON внутри <script>: "<" как <, чтобы текст из базы не закрыл тег.
 const ld = obj => JSON.stringify(obj).replace(/</g, '\\u003c');
 
-function page({ lang, title, desc, canonical, alternates = '', head = '', body }) {
+export function page({ lang, title, desc, canonical, alternates = '', head = '', body, ogType = 'website' }) {
   const t = T[lang];
   const wa = 'https://wa.me/37376870870?text=' + encodeURIComponent(t.ab_wa_text);
   return `<!DOCTYPE html>
@@ -100,7 +100,7 @@ function page({ lang, title, desc, canonical, alternates = '', head = '', body }
     <meta name="color-scheme" content="dark">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(desc)}">
-${canonical ? `    <link rel="canonical" href="${canonical}">\n${alternates}    <meta property="og:type" content="website">
+${canonical ? `    <link rel="canonical" href="${canonical}">\n${alternates}    <meta property="og:type" content="${ogType}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(desc)}">
     <meta property="og:url" content="${canonical}">
@@ -212,7 +212,7 @@ export function renderOyster(o, all, lang, { optimizeImages = true, article = ''
         <div class="origin"><span class="flag" aria-hidden="true">${esc(o.origin?.flag || '🌊')}</span><div><b>${esc(place)}</b>${region ? `<small>${esc(region)}</small>` : ''}</div></div>
         ${originText ? `<p>${rich(originText)}</p>` : ''}
     </section>` : ''}
-    ${facts.length ? `<section class="card" aria-label="${esc(t.facts)}">
+    ${!article && facts.length ? `<section class="card" aria-label="${esc(t.facts)}">
         <div class="label">${esc(t.facts)}</div>
         <ol class="facts">${facts.map((f, i) => `<li><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${rich(f)}</p></li>`).join('')}</ol>
     </section>` : ''}
