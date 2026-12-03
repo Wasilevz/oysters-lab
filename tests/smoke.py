@@ -414,9 +414,118 @@ def main():
                 assert page.locator("#food-cards-container .dish-card").count() == len(visible)
                 page.context.close()
 
+        # 15. /ro and /en: server-rendered homepage in that language
+        hreflang_re = r'<link rel="alternate" hreflang="([\w-]+)" href="([^"]+)"'
+        for lang in ("ro", "en"):
+            @check(f"15. /{lang}: 200, <html lang={lang}>, self-canonical, 4 hreflang, translated H1, menu in {lang} in raw HTML")
+            def _(lang=lang):
+                status, _, raw = get(f"{base}/{lang}")
+                assert status == 200, f"HTTP {status}"
+                assert f'<html lang="{lang}">' in raw, "html lang"
+                canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
+                assert canon and canon.group(1) == f"{SITE}/{lang}", f"canonical {canon and canon.group(1)}"
+                alts = dict(re.findall(hreflang_re, raw))
+                want = {"ru": SITE + "/", "ro": SITE + "/ro", "en": SITE + "/en", "x-default": SITE + "/"}
+                assert alts == want, alts
+                h1 = re.search(r"<h1[^>]*>([^<]+)</h1>", raw)
+                assert h1 and h1.group(1) != "Устрицы и морепродукты в Кишинёве", f"h1 {h1 and h1.group(1)}"
+                text = re.sub(r"<[^>]+>", "", html.unescape(raw[:raw.rfind("<script")]))
+                loc = lambda v: (v.get(lang) or v.get("ru")) if isinstance(v, dict) else v
+                missing = [n for n in [loc(i["name"]) for i in visible] + [loc(c["label"]) for c in cats] if n and n not in text]
+                assert not missing, f"not in raw HTML: {missing[:5]}"
+                assert '"lang":"' + lang + '"' in raw, "hydration JSON without lang"
+
+        @check("15. / has the same 4 hreflang links; RO button on / switches the URL to /ro and back to / on RU")
+        def _():
+            raw = get(base + "/")[2]
+            assert len(re.findall(hreflang_re, raw)) == 4, "hreflang on /"
+            page = new_page()
+            page.goto(base + "/", wait_until="networkidle")
+            page.click('.lang-btn[data-lang="ro"]')
+            assert urlparse(page.url).path == "/ro", page.url
+            page.click('.lang-btn[data-lang="ru"]')
+            assert urlparse(page.url).path == "/", page.url
+            page.goto(base + "/en", wait_until="networkidle")
+            assert page.evaluate("document.documentElement.lang") == "en"
+            assert page.locator("#food-cards-container .dish-card").count() == len(visible)
+            page.context.close()
+
+        # 16. Oyster pages
+        @check(f"16. {len(oysters)} oyster pages x RU/RO: 200, name in H1, self-canonical, hreflang, valid JSON-LD; linked from /")
+        def _():
+            bad = []
+            for o in oysters:
+                for prefix in ("", "/ro"):
+                    path = f"{prefix}/oysters/{o['id']}"
+                    status, _, raw = get(base + path)
+                    h1 = re.search(r"<h1>([^<]+)</h1>", raw)
+                    canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
+                    alts = dict(re.findall(hreflang_re, raw))
+                    try:
+                        [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)]
+                        ld_ok = True
+                    except ValueError:
+                        ld_ok = False
+                    if status != 200 or not h1 or html.unescape(o["name"]) not in html.unescape(h1.group(1)) \
+                            or not canon or canon.group(1) != SITE + path or len(alts) != 3 or not ld_ok:
+                        bad.append(f"{path}: {status} h1={h1 and h1.group(1)} canon={canon and canon.group(1)} alts={len(alts)} ld={ld_ok}")
+            assert not bad, bad
+            home = get(base + "/")[2]
+            unlinked = [o["id"] for o in oysters if f'href="/oysters/{o["id"]}"' not in home]
+            assert not unlinked, f"no crawlable link on / to {unlinked}"
+
+        @check("16. oyster page: long text sections, no empty heading, unknown id -> 404")
+        def _():
+            raw = get(f"{base}/oysters/{oysters[0]['id']}")[2]
+            heads = re.findall(r"<h2>([^<]*)</h2>\s*(</?[a-z]+)", raw)
+            empty = [h for h, nxt in heads if nxt == "<h2" or nxt.startswith("</")]
+            assert not empty, f"headings without content: {empty}"
+            for path in ("/oysters/no-such-oyster", "/ro/oysters/no-such-oyster"):
+                assert (s := get(base + path)[0]) == 404, f"{path}: HTTP {s}"
+
+        # 17. Articles
+        ARTICLES = ["/blog/dostavka-ustric-kishinev", "/blog/kak-est-ustricy", "/blog/vino-k-ustricam"]
+        @check("17. articles: 200, one H1, self-canonical, Article JSON-LD")
+        def _():
+            bad = []
+            for path in ARTICLES:
+                status, _, raw = get(base + path)
+                canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
+                if status != 200 or raw.count("<h1") != 1 or not canon or canon.group(1) != SITE + path or '"@type":"Article"' not in raw:
+                    bad.append(f"{path}: {status}")
+            assert not bad, bad
+
+        # 18. Sitemap
+        @check("18. every sitemap.xml URL returns 200")
+        def _():
+            locs = re.findall(r"<loc>([^<]+)</loc>", get(base + "/sitemap.xml")[2])
+            assert len(locs) >= 3 + 1 + 2 * len(oysters) + len(ARTICLES), f"{len(locs)} URLs"
+            bad = [f"{u}: {s}" for u in locs if (s := get(base + urlparse(u).path)[0]) != 200]
+            assert not bad, bad
+
+        # 19. New pages: no horizontal scroll at 320px, action bar
+        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}"] + ARTICLES
+        @check("19. no horizontal scroll at 320px on oyster pages and articles; action bar with 5 links at 390px")
+        def _():
+            bad = []
+            for path in NEW_PAGES:
+                page = new_page({"width": 320, "height": 800})
+                page.goto(base + path, wait_until="networkidle")
+                sw, cw = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+                if sw > cw:
+                    bad.append(f"{path}: scrollWidth {sw} > {cw}")
+                page.context.close()
+                page = new_page()
+                page.goto(base + path, wait_until="networkidle")
+                hrefs = page.locator(".action-bar a").evaluate_all("els => els.map(a => a.getAttribute('href'))")
+                if len(hrefs) != 5 or not page.locator(".action-bar").is_visible() or hrefs[0] != ACTION_BAR[0] or hrefs[4] != ACTION_BAR[4]:
+                    bad.append(f"{path}: action bar {hrefs}")
+                page.context.close()
+            assert not bad, bad
+
         # 10. SEO facts (recorded) + 14. throttled mobile timings: CLS < 0.1 on / and /about, LCP on / <= 3000 ms
         baseline = {}
-        for path in ("/", "/about"):
+        for path in ("/", "/about", NEW_PAGES[0], ARTICLES[1]):
             page = new_page()
             page.goto(base + path, wait_until="networkidle")
             baseline[path] = page.evaluate("""() => {

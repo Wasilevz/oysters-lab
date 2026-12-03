@@ -1,5 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.oysters-lab.com/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.oysters-lab.com/about</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.oysters-lab.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/about</loc>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/tiamara</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/tiamara"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/tiamara"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/tiamara"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/tiamara</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/tiamara"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/tiamara"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/tiamara"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/ostraregal</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/ostraregal"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/ostraregal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/ostraregal"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/ostraregal</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/ostraregal"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/ostraregal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/ostraregal"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/finedeclaire</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/finedeclaire"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/finedeclaire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/finedeclaire"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/finedeclaire</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/finedeclaire"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/finedeclaire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/finedeclaire"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/speciale</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/speciale"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/speciale"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/speciale"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/speciale</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/speciale"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/speciale"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/speciale"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/sentenelles</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/sentenelles"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/sentenelles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/sentenelles"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/sentenelles</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/sentenelles"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/sentenelles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/sentenelles"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/josephine</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/josephine"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/josephine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/josephine"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/josephine</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/josephine"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/josephine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/josephine"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/boudeuse</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/boudeuse"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/boudeuse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/boudeuse"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/boudeuse</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/boudeuse"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/boudeuse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/boudeuse"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/royale</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/royale"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/royale"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/royale"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/royale</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/royale"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/royale"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/royale"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/amulet</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/amulet"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/amulet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/amulet"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/amulet</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/amulet"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/amulet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/amulet"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/eleonora</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/eleonora"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/eleonora"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/eleonora"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/eleonora</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/eleonora"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/eleonora"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/eleonora"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/gillardeau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/gillardeau"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/gillardeau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/gillardeau"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/gillardeau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/gillardeau"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/gillardeau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/gillardeau"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/oysters/gold</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/gold"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/gold"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/gold"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/oysters/gold</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/oysters/gold"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/oysters/gold"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/oysters/gold"/>
+    <lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/blog/dostavka-ustric-kishinev</loc>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/blog/kak-est-ustricy</loc>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/blog/vino-k-ustricam</loc>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>
