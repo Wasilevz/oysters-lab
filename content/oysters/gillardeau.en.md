@@ -20,11 +20,7 @@ Gillardeau works well as the "final" oyster of a tasting set: after saltier and 
 
 ## Interesting facts
 
-- The house of Gillardeau dates its history from 1898 and celebrated its centenary in 1998.
-- The laser engraving of the logo on every shell appeared in 2014 as protection against fakes.
-- In France oyster sizes are numbered from 0 to 5: the lower the number, the bigger the oyster (roughly from 150 to 30 g).
 - In 2016 Gérard Gillardeau was awarded the Legion of Honour.
-- Oysters finished in the claires of Marennes-Oléron sometimes develop greenish gills: the colour comes from the microalga "blue Navicula" and its pigment, marennine.
 
 ## Wine with this oyster
 

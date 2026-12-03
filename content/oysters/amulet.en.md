@@ -1,12 +1,10 @@
 ## The region and the farm
 
-Amulet is the trade name of an oyster from the Atlantic coast of Western Europe. According to our supplier, it is grown in deep water far from the shore, and its regular, symmetrical shell comes from a method called tumbling. Here is what that means.
+Amulet is the trade name of an oyster from the Atlantic coast of Western Europe. According to our supplier, it is grown in deep water far from the shore, and its regular, symmetrical shell comes from a method called tumbling.
 
 In the wild, an oyster grows however it can: the shell may be flat, long or uneven, and the meat thin. Farmers noticed long ago that if oysters are regularly shaken and rolled, the thin growing edge of the shell breaks off a little. The oyster then spends its energy not on growing longer but on making the cup thicker and deeper. The result is a rounder, deeper shell with firmer, fuller meat. Oysters are shaken in different ways: by hand, turning the bags over on the tables, in special rotating drums on shore, or in baskets that flip over by themselves with the waves.
 
 Growing far from the shore, in open water, gives the oyster a steadier salinity through the year: it is less affected by fresh river water and by the warming of the shallows. That is where Amulet gets its character — subtle, with no sharp edges.
-
-The species is the Pacific oyster (Magallana gigas). It is the oyster farmed across almost all of Western Europe: in France since the early 1970s, when disease nearly wiped out the earlier "Portuguese" oyster.
 
 ## Taste and how to eat it
 
@@ -18,10 +16,7 @@ On our scale Amulet is a delicate, sweet oyster: 4 out of 10 for salinity, 5 for
 
 ## Interesting facts
 
-- An oyster in a deep, symmetrical shell is easier to serve: the juice does not spill and the meat lies flat.
 - Tumbling does not harm the oyster: only the thin, still fragile edge of the shell breaks off, and the oyster quickly grows it back.
-- French oyster sizes are numbered from 0 to 5: the lower the number, the bigger the oyster.
-- The old rule about months with an "r" in them comes from summer spawning: at that time the oyster can be "milky".
 
 ## Wine with this oyster
 

@@ -1,6 +1,6 @@
 ## The region and the farm
 
-Tia Mara is an Irish oyster from Donegal Bay in the north-west of Ireland. Tia Mara is a trade name; below is the story of the region this oyster comes from and of how oysters are farmed in Ireland.
+Tia Mara is an Irish oyster from Donegal Bay in the north-west of Ireland.
 
 County Donegal is the northernmost part of Ireland, open to the Atlantic. The coastline here is cut by deep bays and fjord-like loughs (Lough Swilly, Mulroy Bay and others), while Donegal Bay itself lies wide open to the ocean. Cold water, well mixed by the tides, is the main reason Irish oysters are prized for their fresh, "clean" taste of the sea: in cold water an oyster grows more slowly, and its meat turns out firm and crunchy.
 
@@ -11,7 +11,6 @@ Almost all oysters farmed in Ireland are Pacific oysters (Magallana gigas). The 
 On our scale Tia Mara is an oyster "with character": 5 out of 10 for salinity, 4 for iodine, 7 for sweetness and 8 for meatiness. In practice that means a bright marine saltiness in the first sip, a crunchy, firm texture and a light sweetness with a citrus hint in the finish.
 
 - Start **with a sip of the juice from the shell** — that is where the main "Atlantic" salinity is.
-- Then chew the meat: the firm texture and sweetness take a moment to come through.
 - A drop of **lemon** carries on the citrus finish nicely; mignonette is best tried separately, on a second oyster.
 
 If you like salty, fresh oysters, compare Tia Mara with the other Irish varieties on the [menu](/en), for example the sweeter [Ostra Regal](/en/oysters/ostraregal).
@@ -19,7 +18,6 @@ If you like salty, fresh oysters, compare Tia Mara with the other Irish varietie
 ## Interesting facts
 
 - Ireland is home to one of the oldest oyster festivals in the world — the Galway International Oyster & Seafood Festival has been held since 1954.
-- Irish Pacific oysters usually grow on trestles in the intertidal zone: at low tide they are out in the air, at high tide back under water.
 - Most of the Irish harvest is exported, so Irish oysters turn up on menus far beyond the country — including ours in Chișinău.
 
 ## Wine with this oyster

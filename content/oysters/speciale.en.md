@@ -19,8 +19,6 @@ Spéciale travels well: the meat is firm and the oyster stays juicy on ice. How 
 ## Interesting facts
 
 - The Marennes-Oléron basin has four grades of oysters under the IGP: Fine de Claire, Fine de Claire Verte, Spéciale de Claire and Pousse en Claire. Spéciale is the "fullest" of the matured (affinées) oysters.
-- Pousse en Claire is a related category in which the oyster is not just matured but grown in a claire for at least four months at a very low density.
-- The green colour of the gills in some Marennes-Oléron oysters is natural: it comes from the microalga "blue Navicula" and its pigment, marennine.
 - The size on the package (for example, No. 2 or No. 3) is a size, not a category: Spéciale comes in any size.
 
 ## Wine with this oyster

@@ -19,8 +19,6 @@ Spéciale suportă bine livrarea: carnea e densă, iar stridia rămâne suculent
 ## Fapte interesante
 
 - În bazinul Marennes-Oléron există patru calități de stridii sub IGP: Fine de Claire, Fine de Claire Verte, Spéciale de Claire și Pousse en Claire. Spéciale este cea mai „plină" dintre stridiile finisate (affinées).
-- Pousse en Claire este o categorie înrudită, în care stridia nu doar se finisează, ci crește în claire cel puțin patru luni, la o densitate foarte mică.
-- Culoarea verde a branhiilor unor stridii din Marennes-Oléron este naturală: o dau microalga „navicula albastră" și pigmentul ei, marennina.
 - Calibrul de pe ambalaj (de exemplu, nr. 2 sau nr. 3) este mărimea, nu categoria: Spéciale poate avea orice calibru.
 
 ## Vin la această stridie

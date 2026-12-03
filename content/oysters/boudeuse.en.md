@@ -19,9 +19,6 @@ Boudeuse fits well in a tasting set between a light [Fine de Claire](/en/oysters
 ## Interesting facts
 
 - Boudeuse is an example of a "signature" oyster: unlike the Fine or Spéciale categories, the name belongs to a specific producer.
-- Ronce-les-Bains and La Tremblade lie in the Marennes-Oléron basin, where oysters carry the protected geographical indication (IGP) "Huîtres Marennes Oléron".
-- French oyster sizes are numbered from 0 to 5; the lower the number, the bigger the oyster. Boudeuse is valued not for its size but for how full it is.
-- The greenish gills of oysters from the claires come from a microalga called "blue Navicula".
 
 ## Wine with this oyster
 

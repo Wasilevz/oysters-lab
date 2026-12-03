@@ -16,12 +16,6 @@ Pe scala noastră Gold Selection este o stridie densă, „cărnoasă": 9 din 10
 - Lămâia și mignonette e mai bine să lipsească aici: aciditatea acoperă finalul cremos.
 - Gold Selection este bună ca un cadou sau ca o surpriză de sărbătoare: o puteți comanda împreună cu un set de alte stridii din [meniu](/ro).
 
-## Fapte interesante
-
-- Aurul alimentar (E175) este folosit pentru decorarea deserturilor, a ciocolatei și a băuturilor; este inert și nu este asimilat de organism.
-- Stridia plată europeană crescută în Bretania este o altă specie decât cea de Pacific: are cochilia plată și rotundă și un gust caracteristic, metalic, „de nucă".
-- Calibrul stridiilor în Franța se notează cu numere de la 0 la 5: cu cât numărul e mai mic, cu atât stridia e mai mare.
-
 ## Vin la această stridie
 
 - **Cecilia Beretta, Lugana DOC** — un alb rotund și moale, cu aciditate bună, susține postgustul cremos și carnea densă.

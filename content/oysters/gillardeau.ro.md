@@ -20,11 +20,7 @@ Gillardeau este o stridie bună pentru „finalul" unui set de degustare: după 
 
 ## Fapte interesante
 
-- Casa Gillardeau își numără istoria din 1898, iar în 1998 a sărbătorit centenarul.
-- Gravarea cu laser a logoului pe fiecare cochilie a apărut în 2014, ca protecție împotriva falsurilor.
-- În Franța mărimea stridiilor se notează cu numere de la 0 la 5: cu cât numărul e mai mic, cu atât stridia e mai mare (aproximativ de la 150 la 30 g).
 - În 2016 Gérard Gillardeau a primit Legiunea de Onoare.
-- Stridiile finisate în claires din Marennes-Oléron capătă uneori branhii verzui: culoarea vine de la microalga „navicula albastră" și pigmentul ei, marennina.
 
 ## Vin la această stridie
 

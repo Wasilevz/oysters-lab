@@ -16,12 +16,6 @@ On our scale Gold Selection is a dense, meaty oyster: 9 out of 10 for meatiness,
 - Better skip lemon and mignonette here: the acidity would overpower the creamy finish.
 - Gold Selection makes a good gift or a special touch for a celebration: you can order it together with a set of other oysters from the [menu](/en).
 
-## Interesting facts
-
-- Edible gold (E175) is used to decorate desserts, chocolate and drinks; it is inert and is not absorbed by the body.
-- The European flat oyster grown in Brittany is a different species from the Pacific oyster: it has a flat, round shell and a characteristic metallic, "nutty" taste.
-- French oyster sizes are numbered from 0 to 5: the lower the number, the bigger the oyster.
-
 ## Wine with this oyster
 
 - **Cecilia Beretta, Lugana DOC** — a round, soft white with good acidity that supports the creamy finish and the firm meat.

@@ -19,9 +19,6 @@ Boudeuse arată bine într-un set de degustare între ușoara [Fine de Claire](/
 ## Fapte interesante
 
 - Boudeuse este un exemplu de stridie „de autor": spre deosebire de categoriile Fine sau Spéciale, este numele unui producător anume.
-- Ronce-les-Bains și La Tremblade se află în bazinul Marennes-Oléron, unde stridiile au indicația geografică (IGP) „Huîtres Marennes Oléron".
-- Calibrul stridiilor franceze se notează cu numere de la 0 la 5; cu cât numărul e mai mic, cu atât stridia e mai mare. Boudeuse este apreciată nu pentru mărime, ci pentru cât de plină este.
-- Culoarea verzuie a branhiilor la stridiile din claires vine de la microalga „navicula albastră".
 
 ## Vin la această stridie
 

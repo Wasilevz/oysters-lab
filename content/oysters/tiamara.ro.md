@@ -1,6 +1,6 @@
 ## Despre regiune și fermă
 
-Tia Mara este o stridie irlandeză din golful Donegal (Donegal Bay), în nord-vestul Irlandei. Tia Mara este un nume comercial; mai jos — despre regiunea din care vine această stridie și despre cum se cresc stridiile în Irlanda.
+Tia Mara este o stridie irlandeză din golful Donegal (Donegal Bay), în nord-vestul Irlandei.
 
 Comitatul Donegal este capătul cel mai nordic al Irlandei, deschis spre Atlantic. Coasta este tăiată de golfuri adânci și de „lough"-uri asemănătoare fiordurilor (Lough Swilly, Mulroy Bay și altele), iar golful Donegal este larg deschis spre ocean. Apa rece, bine amestecată de maree, este motivul principal pentru care stridiile irlandeze sunt apreciate pentru gustul proaspăt și „curat" de mare: în apă rece stridia crește mai încet, iar carnea ei iese densă și crocantă.
 
@@ -11,7 +11,6 @@ Aproape toate stridiile crescute în Irlanda sunt stridii de Pacific (Magallana 
 Pe scala noastră Tia Mara este o stridie „cu caracter": 5 din 10 la salinitate, 4 la iod, 7 la dulceață și 8 la cărnozitate. În practică înseamnă o salinitate marină vie la prima înghițitură, o textură densă și crocantă și o dulceață ușoară, cu nuanță de citrice în final.
 
 - Începeți **cu o înghițitură de suc din cochilie** — în el stă principala salinitate „atlantică".
-- Apoi mestecați carnea: textura densă și dulceața nu se deschid imediat.
 - O picătură de **lămâie** continuă bine finalul de citrice; sosul mignonette încercați-l separat, la a doua stridie.
 
 Dacă vă plac stridiile sărate și proaspete, comparați Tia Mara cu alte soiuri irlandeze din [meniu](/ro), de exemplu cu [Ostra Regal](/ro/oysters/ostraregal), mai dulce.
@@ -19,7 +18,6 @@ Dacă vă plac stridiile sărate și proaspete, comparați Tia Mara cu alte soiu
 ## Fapte interesante
 
 - Irlanda este cunoscută pentru unul dintre cele mai vechi festivaluri ale stridiilor din lume — Galway International Oyster & Seafood Festival are loc din 1954.
-- Stridiile de Pacific irlandeze cresc de obicei pe mese-cadru în zona de maree: la reflux ajung la aer, la flux sunt din nou sub apă.
 - Cea mai mare parte a recoltei irlandeze este exportată, de aceea stridiile irlandeze pot fi găsite în meniuri departe de țară — inclusiv la noi, în Chișinău.
 
 ## Vin la această stridie

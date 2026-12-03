@@ -17,8 +17,6 @@ Our scale puts Ostra Regal among the meatiest oysters on the menu: 9 out of 10 f
 ## Interesting facts
 
 - The name "Ostra Regal" sounds like "royal oyster" (in Spanish ostra means oyster and regal means royal); yet it is not the European flat oyster but a Pacific oyster, like most oysters in Ireland.
-- Ireland grows almost exclusively Pacific oysters: according to the Irish agency BIM, 9,268 tonnes were produced in 2024, and 81% of the harvest was exported.
-- The famous Galway International Oyster & Seafood Festival has been held since 1954.
 
 ## Wine with this oyster
 

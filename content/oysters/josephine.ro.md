@@ -1,14 +1,12 @@
 ## Despre regiune și fermă
 
-Joséphine este numele comercial al unei stridii din bazinul Marennes-Oléron (Charente-Maritime, coasta atlantică a Franței). Potrivit furnizorului nostru, ea face parte din categoria **Spéciale de Claire** — cea mai „plină" dintre stridiile finisate în claires. Mai jos — ce se ascunde în spatele acestor cuvinte.
+Joséphine este numele comercial al unei stridii din bazinul Marennes-Oléron (Charente-Maritime, coasta atlantică a Franței). Potrivit furnizorului nostru, ea face parte din categoria **Spéciale de Claire** — cea mai „plină" dintre stridiile finisate în claires.
 
 Bazinul Marennes-Oléron este strâmtoarea dintre continent și insula Oléron și estuarul râului Seudre. De-a lungul țărmului se întind claires — bazine puțin adânci cu fund de argilă, amenajate pe locul vechilor saline. Când extracția sării a decăzut aici, fostele „buzunare" de sare au început să fie folosite pentru stridii: în apa liniștită, bogată în microalge, stridia acumulează carne mai repede și își pierde asprimea gustului. Astăzi tocmai claires deosebesc Marennes-Oléron de alte regiuni ostricole ale Franței, iar stridiile cu denumirea „Huîtres Marennes Oléron" sunt protejate printr-o indicație geografică (IGP).
 
 Pentru Spéciale de Claire regulile cer o finisare în claire de **cel puțin o lună, la o densitate de cel mult 3 kg de stridii pe metru pătrat**. Spéciale se deosebește de Fine de Claire printr-un „indice de umplere" mai mare — mai multă carne raportat la greutatea cochiliei.
 
 În claires trăiește microalga „navicula albastră" (Haslea ostrearia). Pigmentul ei, marennina, colorează branhiile stridiei în verzui. Nu este un defect, ci un semn al regiunii: stridiile din Marennes-Oléron cu branhii vizibil verzi sunt apreciate în mod special — tocmai Fine de Claire Verte verzi au primit „Eticheta Roșie" Label Rouge.
-
-Stridia în sine este cea de Pacific (Magallana gigas). A fost adusă în Franța la începutul anilor 1970, când bolile aproape au distrus vechea stridie „portugheză", și de atunci stă la baza întregii producții franceze de stridii.
 
 ## Gust și cum se mănâncă
 
@@ -20,10 +18,7 @@ Joséphine este una dintre cele mai blânde stridii din meniul nostru: salinitat
 
 ## Fapte interesante
 
-- Marennes-Oléron este cel mai mare bazin ostricol al Franței; stridiile lui au patru calități oficiale: Fine de Claire, Fine de Claire Verte, Spéciale de Claire și Pousse en Claire.
 - Pousse en Claire este stridia care nu doar se finisează, ci crește în claire cel puțin patru luni, la o densitate foarte mică.
-- Calibrul de pe ambalaj (de la nr. 0 la nr. 5) este mărimea: cu cât numărul e mai mic, cu atât stridia e mai mare.
-- Branhiile verzi de la marennină sunt un fenomen natural; pigmentul navicul albastre este studiat de biologi și chimiști.
 
 ## Vin la această stridie
 

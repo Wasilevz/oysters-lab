@@ -17,8 +17,6 @@ Scala noastră descrie Ostra Regal drept una dintre cele mai cărnoase stridii d
 ## Fapte interesante
 
 - În numele „Ostra Regal" se aude „stridie regală" (în spaniolă ostra — stridie, regal — regal); totuși nu este stridia plată europeană, ci stridia de Pacific, ca majoritatea stridiilor din Irlanda.
-- Irlanda crește aproape exclusiv stridii de Pacific: în 2024, potrivit agenției irlandeze BIM, au fost produse 9 268 de tone, iar 81 % din recoltă a mers la export.
-- Celebrul festival al stridiilor din Galway (Galway International Oyster & Seafood Festival) are loc din 1954.
 
 ## Vin la această stridie
 
