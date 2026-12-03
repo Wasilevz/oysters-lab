@@ -408,4 +408,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/blog/vino-k-ustricam"/>
     <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ustricy-na-meropriyatie</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/ustricy-na-meropriyatie"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/stridii-la-evenimente"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/oyster-catering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/ustricy-na-meropriyatie"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/stridii-la-evenimente</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/ustricy-na-meropriyatie"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/stridii-la-evenimente"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/oyster-catering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/ustricy-na-meropriyatie"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en/oyster-catering</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/ustricy-na-meropriyatie"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/stridii-la-evenimente"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/oyster-catering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/ustricy-na-meropriyatie"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/postavki-ustric-restoranam</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/postavki-ustric-restoranam"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/furnizor-stridii-restaurante"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/oyster-supplier-restaurants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/postavki-ustric-restoranam"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/furnizor-stridii-restaurante</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/postavki-ustric-restoranam"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/furnizor-stridii-restaurante"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/oyster-supplier-restaurants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/postavki-ustric-restoranam"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en/oyster-supplier-restaurants</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/postavki-ustric-restoranam"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/furnizor-stridii-restaurante"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/oyster-supplier-restaurants"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/postavki-ustric-restoranam"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
 </urlset>

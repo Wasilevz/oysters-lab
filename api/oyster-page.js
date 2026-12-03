@@ -136,6 +136,7 @@ ${canonical ? `    <link rel="canonical" href="${canonical}">\n${alternates}    
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cormorant+Garamond:wght@500;600;700&display=optional">
     <link rel="stylesheet" href="/page.css">
     <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/track.js"></script>
 ${head}</head>
 <body>
 <header class="topbar">

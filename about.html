@@ -31,6 +31,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
     <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/track.js"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -184,6 +185,7 @@
             padding: var(--card-pad); border-radius: var(--radius); background: var(--bg-card); border: 1px solid var(--line); overflow: hidden; }
         .offer .ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--gold-dim); color: var(--gold); grid-row: span 2; }
         .offer h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.1; margin: 4px 0 6px; }
+        .offer h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
         .offer p { color: var(--body-text); font-size: .95rem; line-height: 1.55; }
         .offer.featured { background: linear-gradient(160deg, rgba(212,176,98,0.10), var(--bg-card) 60%); border-color: var(--gold-line); }
         .offer .num { display: none; }
@@ -384,12 +386,12 @@
                 </article>
                 <article class="offer reveal">
                     <span class="ico" data-icon="calendar" aria-hidden="true"></span>
-                    <h3 data-t="o3_t">Устрицы на мероприятие</h3>
+                    <h3 data-t="o3_t"><a href="/ustricy-na-meropriyatie">Устрицы на мероприятие</a></h3>
                     <p data-t="o3_p">Привезём устрицы на ваш праздник вместе с мастером, который откроет их прямо при гостях.</p>
                 </article>
                 <article class="offer reveal">
                     <span class="ico" data-icon="shield" aria-hidden="true"></span>
-                    <h3 data-t="o4_t">Поставки в рестораны</h3>
+                    <h3 data-t="o4_t"><a href="/postavki-ustric-restoranam">Поставки в рестораны</a></h3>
                     <p data-t="o4_p">Мы поставляем устрицы в рестораны Кишинёва, поэтому у нас всегда свежий товар и честные цены.</p>
                 </article>
             </div>
@@ -577,8 +579,8 @@ const T = {
         offer_eyebrow: 'Ce avem', offer_title: 'Stridiile sunt ceea ce cunoaștem cel mai bine',
         o1_t: 'Stridii din Franța', o1_p: 'Cel mai larg sortiment din Chișinău: de la delicatele Fine de Claire la cărnoasele Gillardeau. Vă ajutăm să alegeți și vă povestim despre fiecare.',
         o2_t: 'Vin și prosecco', o2_p: 'O hartă bogată de vinuri și prosecco, alese pentru stridii și fructe de mare.',
-        o3_t: 'Stridii la eveniment', o3_p: 'Aducem stridii la sărbătoarea voastră împreună cu un maestru care le deschide chiar în fața oaspeților.',
-        o4_t: 'Livrări către restaurante', o4_p: 'Furnizăm stridii restaurantelor din Chișinău, de aceea avem mereu marfă proaspătă și prețuri corecte.',
+        o3_t: '<a href="/ro/stridii-la-evenimente">Stridii la eveniment</a>', o3_p: 'Aducem stridii la sărbătoarea voastră împreună cu un maestru care le deschide chiar în fața oaspeților.',
+        o4_t: '<a href="/ro/furnizor-stridii-restaurante">Livrări către restaurante</a>', o4_p: 'Furnizăm stridii restaurantelor din Chișinău, de aceea avem mereu marfă proaspătă și prețuri corecte.',
         del_eyebrow: 'Livrare în Chișinău', del_title: 'Stridii acasă&nbsp;— fără probleme',
         del_lead: 'Da, stridiile se pot comanda acasă. Le deschidem în prealabil și le aducem pe gheață — rămâne doar să deschideți prosecco.',
         s1_t: 'Sunați-ne sau scrieți-ne', s1_p: 'La 076 870 870 sau pe Instagram — vă ajutăm cu alegerea.',
@@ -611,8 +613,8 @@ const T = {
         offer_eyebrow: 'What we offer', offer_title: 'Oysters are what we know best',
         o1_t: 'French oysters', o1_p: 'The widest range in Chișinău: from delicate Fine de Claire to meaty Gillardeau. We\'ll help you choose and tell you about each one.',
         o2_t: 'Wine & prosecco', o2_p: 'A big wine list and prosecco, chosen to go with oysters and seafood.',
-        o3_t: 'Oysters for events', o3_p: 'We bring oysters to your celebration together with a shucker who opens them right in front of your guests.',
-        o4_t: 'Restaurant supplier', o4_p: 'We supply oysters to Chișinău restaurants, so our stock is always fresh and our prices fair.',
+        o3_t: '<a href="/en/oyster-catering">Oysters for events</a>', o3_p: 'We bring oysters to your celebration together with a shucker who opens them right in front of your guests.',
+        o4_t: '<a href="/en/oyster-supplier-restaurants">Restaurant supplier</a>', o4_p: 'We supply oysters to Chișinău restaurants, so our stock is always fresh and our prices fair.',
         del_eyebrow: 'Delivery in Chișinău', del_title: 'Oysters at home&nbsp;— no problem',
         del_lead: 'Yes, you can order oysters home. We open them in advance and deliver them on ice — all that\'s left is to pop the prosecco.',
         s1_t: 'Call or message us', s1_p: 'At 076 870 870 or on Instagram — we\'ll help you choose.',

@@ -508,6 +508,19 @@ def main():
                     bad.append(f"{path}: {status}")
             assert not bad, bad
 
+        # 17b. Service pages (events, restaurant supply)
+        SERVICES = ["/ustricy-na-meropriyatie", "/ro/stridii-la-evenimente", "/en/oyster-catering",
+                    "/postavki-ustric-restoranam", "/ro/furnizor-stridii-restaurante", "/en/oyster-supplier-restaurants"]
+        @check("17b. service pages: 200, one H1, self-canonical, Service JSON-LD, tracker")
+        def _():
+            bad = []
+            for path in SERVICES:
+                status, _, raw = get(base + path)
+                canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
+                if status != 200 or raw.count("<h1") != 1 or not canon or canon.group(1) != SITE + path                         or '"@type":"Service"' not in raw or 'src="/track.js"' not in raw:
+                    bad.append(f"{path}: {status}")
+            assert not bad, bad
+
         # 18. Sitemap
         @check("18. every sitemap.xml URL returns 200")
         def _():
@@ -517,7 +530,7 @@ def main():
             assert not bad, bad
 
         # 19. New pages: no horizontal scroll at 320px, action bar
-        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}", f"/en/oysters/{oysters[1]['id']}", "/ro/about", "/en/about"] + ARTICLES
+        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}", f"/en/oysters/{oysters[1]['id']}", "/ro/about", "/en/about"] + ARTICLES + SERVICES
         @check("19. no horizontal scroll at 320px on oyster pages and articles; action bar with 5 links at 390px")
         def _():
             bad = []
