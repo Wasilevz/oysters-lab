@@ -30,6 +30,10 @@
     "api/menu-page.js": {
       "includeFiles": "menu.html",
       "maxDuration": 10
+    },
+    "api/oyster-page.js": {
+      "includeFiles": "{menu.html,content/oysters/**}",
+      "maxDuration": 10
     }
   },
   "redirects": [
@@ -43,6 +47,22 @@
     {
       "source": "/",
       "destination": "/api/menu-page"
+    },
+    {
+      "source": "/ro",
+      "destination": "/api/menu-page?lang=ro"
+    },
+    {
+      "source": "/en",
+      "destination": "/api/menu-page?lang=en"
+    },
+    {
+      "source": "/oysters/:id",
+      "destination": "/api/oyster-page?id=:id"
+    },
+    {
+      "source": "/ro/oysters/:id",
+      "destination": "/api/oyster-page?id=:id&lang=ro"
     }
   ],
   "headers": [
@@ -85,6 +105,15 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/content/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }
