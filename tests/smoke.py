@@ -521,6 +521,19 @@ def main():
                     bad.append(f"{path}: {status}")
             assert not bad, bad
 
+        # 17c. Wine list: disclaimer on top, no oyster links, linked from the menu in each language
+        WINES = ["/wines", "/ro/wines", "/en/wines"]
+        @check("17c. wine pages: 200, disclaimer, no oyster links, menu links to them")
+        def _():
+            bad = []
+            for path, home in zip(WINES, ("/", "/ro", "/en")):
+                raw = get(base + path)[2]
+                if raw.count("<h1") != 1 or 'class="card gold"' not in raw.split("<h2>")[0] or "/oysters/" in raw:
+                    bad.append(path)
+                if f'href="{path}"' not in get(base + home)[2]:
+                    bad.append(f"{home} has no link to {path}")
+            assert not bad, bad
+
         # 18. Sitemap
         @check("18. every sitemap.xml URL returns 200")
         def _():
@@ -530,7 +543,7 @@ def main():
             assert not bad, bad
 
         # 19. New pages: no horizontal scroll at 320px, action bar
-        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}", f"/en/oysters/{oysters[1]['id']}", "/ro/about", "/en/about"] + ARTICLES + SERVICES
+        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}", f"/en/oysters/{oysters[1]['id']}", "/ro/about", "/en/about"] + ARTICLES + SERVICES + WINES
         @check("19. no horizontal scroll at 320px on oyster pages and articles; action bar with 5 links at 390px")
         def _():
             bad = []

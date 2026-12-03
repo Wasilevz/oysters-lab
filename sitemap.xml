@@ -456,4 +456,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/postavki-ustric-restoranam"/>
     <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.oysters-lab.com/wines</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/wines"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/wines"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/wines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/wines"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/wines</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/wines"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/wines"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/wines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/wines"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en/wines</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/wines"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/wines"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/wines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/wines"/>
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
 </urlset>

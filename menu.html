@@ -172,6 +172,8 @@
             display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1;
             letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
         }
+        .order-note { padding: 0 var(--gutter) 10px; text-align: center; font-size: var(--fs-xs); color: var(--muted); }
+        .order-note a { color: var(--gold-light); }
         .page-h1 {
             position: relative; z-index: 1; padding: 2px var(--gutter) 10px; text-align: center;
             font-size: var(--fs-xs); font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
@@ -562,6 +564,7 @@
 
     <main id="main-content" tabindex="-1">
         <h1 class="page-h1" data-t="h1">Устрицы и морепродукты в Кишинёве</h1>
+        <p class="order-note"><span data-t="order_note">Заказ — у стойки · наличие уточняйте у бармена</span> · <a href="/wines" data-t="wines_link">Вина →</a></p>
         <div id="section-food">
             <div class="tabs-wrapper">
                 <div class="tabs" id="food-tabs" role="group" aria-label="Категории меню"></div>
@@ -651,7 +654,7 @@ const UI = {
         ab_nav: 'Быстрые действия', ab_call: 'Позвонить', ab_del: 'Доставка',
         ab_call_aria: 'Позвонить: 076 870 870', ab_wa_aria: 'Забронировать столик через WhatsApp', ab_tg_aria: 'Написать в Telegram', ab_viber_aria: 'Написать в Viber', ab_del_aria: 'Доставка: условия и цены',
         wa_text: "Здравствуйте! Хочу забронировать столик в Oyster's Lab на … человек, дата и время: …",
-        nav_about: 'О нас', promo_t: 'Доставка по Кишинёву', promo_s: 'Устрицы открываем и везём на льду · бесплатно от 1000 MDL', visit_title: 'Приходите к нам', visit_addr: 'ул. Александру Бернардацци, 64', visit_city: 'Кишинёв · открыть в Google Maps', visit_hours: 'Пн–Пт 12–22 · Сб–Вс 11–22', visit_book: 'Столики лучше бронировать', visit_del: 'Доставка по всему Кишинёву', visit_del_sub: '100 MDL, бесплатно от 1000 MDL', about_link: 'О нас, доставка и как нас найти →',
+        nav_about: 'О нас', promo_t: 'Доставка по Кишинёву', promo_s: 'Устрицы открываем и везём на льду · бесплатно от 1000 MDL', visit_title: 'Приходите к нам', visit_addr: 'ул. Александру Бернардацци, 64', visit_city: 'Кишинёв · открыть в Google Maps', visit_hours: 'Пн–Пт 12–22 · Сб–Вс 11–22', visit_book: 'Столики лучше бронировать', visit_del: 'Доставка по всему Кишинёву', visit_del_sub: '100 MDL, бесплатно от 1000 MDL', about_link: 'О нас, доставка и как нас найти →', order_note: 'Заказ — у стойки · наличие уточняйте у бармена', wines_link: 'Вина →',
     },
     ro: {
         taste: 'Profil gustativ', origin: 'Origine', facts: 'Fapte interesante',
@@ -676,7 +679,7 @@ const UI = {
         ab_nav: 'Acțiuni rapide', ab_call: 'Sunați', ab_del: 'Livrare',
         ab_call_aria: 'Sunați: 076 870 870', ab_wa_aria: 'Rezervați o masă prin WhatsApp', ab_tg_aria: 'Scrieți-ne pe Telegram', ab_viber_aria: 'Scrieți-ne pe Viber', ab_del_aria: 'Livrare: condiții și prețuri',
         wa_text: "Bună ziua! Aș dori să rezerv o masă la Oyster's Lab pentru … persoane, data și ora: …",
-        nav_about: 'Despre noi', promo_t: 'Livrare în Chișinău', promo_s: 'Deschidem stridiile și le aducem pe gheață · gratuit de la 1000 MDL', visit_title: 'Veniți la noi', visit_addr: 'str. Alexandru Bernardazzi, 64', visit_city: 'Chișinău · deschide în Google Maps', visit_hours: 'Lu–Vi 12–22 · Sâ–Du 11–22', visit_book: 'Mesele e mai bine să le rezervați', visit_del: 'Livrare în tot Chișinăul', visit_del_sub: '100 MDL, gratuit de la 1000 MDL', about_link: 'Despre noi, livrare și cum ne găsiți →',
+        nav_about: 'Despre noi', promo_t: 'Livrare în Chișinău', promo_s: 'Deschidem stridiile și le aducem pe gheață · gratuit de la 1000 MDL', visit_title: 'Veniți la noi', visit_addr: 'str. Alexandru Bernardazzi, 64', visit_city: 'Chișinău · deschide în Google Maps', visit_hours: 'Lu–Vi 12–22 · Sâ–Du 11–22', visit_book: 'Mesele e mai bine să le rezervați', visit_del: 'Livrare în tot Chișinăul', visit_del_sub: '100 MDL, gratuit de la 1000 MDL', about_link: 'Despre noi, livrare și cum ne găsiți →', order_note: 'Comanda — la bar · disponibilitatea o confirmă barmanul', wines_link: 'Vinuri →',
     },
     en: {
         taste: 'Taste profile', origin: 'Origin', facts: 'Interesting facts',
@@ -701,7 +704,7 @@ const UI = {
         ab_nav: 'Quick actions', ab_call: 'Call', ab_del: 'Delivery',
         ab_call_aria: 'Call: 076 870 870', ab_wa_aria: 'Book a table via WhatsApp', ab_tg_aria: 'Message us on Telegram', ab_viber_aria: 'Message us on Viber', ab_del_aria: 'Delivery: terms and prices',
         wa_text: "Hello! I'd like to book a table at Oyster's Lab for … people, date and time: …",
-        nav_about: 'About', promo_t: 'Delivery in Chișinău', promo_s: 'Oysters opened and delivered on ice · free from 1000 MDL', visit_title: 'Come and visit', visit_addr: '64 Alexandru Bernardazzi St.', visit_city: 'Chișinău · open in Google Maps', visit_hours: 'Mon–Fri 12–22 · Sat–Sun 11–22', visit_book: 'Booking a table is recommended', visit_del: 'Delivery across Chișinău', visit_del_sub: '100 MDL, free from 1000 MDL', about_link: 'About us, delivery and how to find us →',
+        nav_about: 'About', promo_t: 'Delivery in Chișinău', promo_s: 'Oysters opened and delivered on ice · free from 1000 MDL', visit_title: 'Come and visit', visit_addr: '64 Alexandru Bernardazzi St.', visit_city: 'Chișinău · open in Google Maps', visit_hours: 'Mon–Fri 12–22 · Sat–Sun 11–22', visit_book: 'Booking a table is recommended', visit_del: 'Delivery across Chișinău', visit_del_sub: '100 MDL, free from 1000 MDL', about_link: 'About us, delivery and how to find us →', order_note: 'Please order at the bar · ask the bartender what is available', wines_link: 'Wines →',
     }
 };
 const LANGS = ['ru', 'ro', 'en'];
@@ -1350,7 +1353,7 @@ function setLanguage(lang) {
     document.querySelectorAll('[data-t-aria]').forEach(el => { const k = el.dataset.tAria; if (t[k]) el.setAttribute('aria-label', t[k]); });
     document.querySelectorAll('.wa-link').forEach(a => { a.href = WA_URL + encodeURIComponent(t.wa_text); });
     // Ссылки на «О нас» — на версию того же языка (/about, /ro/about, /en/about).
-    document.querySelectorAll('a[href*="/about"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace(/^(\/(ro|en))?\/about/, (lang === 'ru' ? '' : '/' + lang) + '/about')));
+    document.querySelectorAll('a[href*="/about"], a[href*="/wines"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace(/^(\/(ro|en))?\/(about|wines)/, (m, p, l, page) => (lang === 'ru' ? '' : '/' + lang) + '/' + page)));
     if (OYSTERS.length || FOOD_CATEGORIES.length) {
         const y = window.scrollY;
         renderAll();
