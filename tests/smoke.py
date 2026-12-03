@@ -477,7 +477,7 @@ def main():
         @check("16. oyster page: long text sections, no empty heading, unknown id -> 404")
         def _():
             raw = get(f"{base}/oysters/{oysters[0]['id']}")[2]
-            heads = re.findall(r"<h2>([^<]*)</h2>\s*(</?[a-z]+)", raw)
+            heads = re.findall(r"<h2>([^<]*)</h2>\s*(?:</summary>\s*)?(</?[a-z]+)", raw)
             empty = [h for h, nxt in heads if nxt == "<h2" or nxt.startswith("</")]
             assert not empty, f"headings without content: {empty}"
             for path in ("/oysters/no-such-oyster", "/ro/oysters/no-such-oyster"):

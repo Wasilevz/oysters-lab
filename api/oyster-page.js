@@ -77,7 +77,8 @@ export function renderArticle(md) {
       return lines.every(l => /^- /.test(l)) ? `<ul>${lines.map(l => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inline(lines.join(' '))}</p>`;
     });
     if (!blocks.length) return '';  // пустой раздел — без заголовка
-    return (head.trim() ? `<h2>${inline(head.trim())}</h2>\n` : '') + blocks.join('\n');
+    // Разделы свёрнуты, чтобы страница не была «полотном»; текст при этом в HTML, Google его читает.
+    return head.trim() ? `<details class="acc"><summary><h2>${inline(head.trim())}</h2></summary>\n${blocks.join('\n')}\n</details>` : blocks.join('\n');
   }).filter(Boolean).join('\n');
 }
 async function loadArticle(id, lang) {

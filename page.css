@@ -134,3 +134,10 @@ footer { margin-top: 56px; padding: 32px 0 28px; border-top: 1px solid var(--lin
 }
 .long { margin-top: 40px; padding-top: 8px; border-top: 1px solid var(--line); }
 .long h2:first-child { margin-top: 24px; }
+.acc { border-bottom: 1px solid var(--line); }
+.acc summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; min-height: 48px; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--gold); flex-shrink: 0; transition: transform .2s; }
+.acc[open] summary::after { transform: rotate(45deg); }
+.acc summary h2, .long .acc summary h2:first-child { margin: 0; font-size: 1.15rem; }
+.acc > :last-child { margin-bottom: 18px; }
