@@ -12,6 +12,10 @@
     <title>Устрицы в Кишинёве — меню и цены | Oyster's LAB</title>
     <meta name="description" content="Меню и цены Oyster's LAB: 12 сортов устриц из Франции и Ирландии, морепродукты и авторские блюда. Доставка по Кишинёву. Ул. Бернардацци 64.">
     <link rel="canonical" href="https://www.oysters-lab.com/">
+    <link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/">
+    <link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro">
+    <link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en">
+    <link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Устрицы в Кишинёве — меню и цены | Oyster's LAB">
     <meta property="og:description" content="12 сортов устриц из Франции и Ирландии, морепродукты и авторские блюда. Доставка по Кишинёву. Ул. Бернардацци 64.">
@@ -320,6 +324,7 @@
         .pager-btn.next { text-align: right; align-items: flex-end; }
         .pager-btn:hover { border-color: var(--gold-line); }
         .pager-dir { font-size: 0.6875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+        .oyster-page-link { display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 12px; padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--gold-line); background: var(--gold-dim); color: var(--gold-light); font-weight: 600; font-size: var(--fs-sm); text-decoration: none; text-align: center; }
         .pager-name { font-weight: 600; font-size: var(--fs-sm); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 
         /* ─── FOOD MENU ─── */
@@ -634,6 +639,8 @@ const UI = {
         unavailable: 'Нет в наличии',
         prev: 'Назад', next: 'Далее', back_top: 'Наверх', close: 'Закрыть',
         prices_note: 'Цены указаны в молдавских леях (MDL).',
+        meta_desc: "Меню и цены Oyster's LAB: 12 сортов устриц из Франции и Ирландии, морепродукты и авторские блюда. Доставка по Кишинёву. Ул. Бернардацци 64.",
+        oyster_page: 'Подробнее об устрице',
         title: "Устрицы в Кишинёве — меню и цены | Oyster's LAB", h1: 'Устрицы и морепродукты в Кишинёве',
         ab_nav: 'Быстрые действия', ab_call: 'Позвонить', ab_del: 'Доставка',
         ab_call_aria: 'Позвонить: 076 870 870', ab_wa_aria: 'Забронировать столик через WhatsApp', ab_tg_aria: 'Написать в Telegram', ab_viber_aria: 'Написать в Viber', ab_del_aria: 'Доставка: условия и цены',
@@ -657,6 +664,8 @@ const UI = {
         unavailable: 'Indisponibil',
         prev: 'Înapoi', next: 'Înainte', back_top: 'Sus', close: 'Închide',
         prices_note: 'Prețurile sunt indicate în lei moldovenești (MDL).',
+        meta_desc: "Meniul și prețurile Oyster's LAB: 12 soiuri de stridii din Franța și Irlanda, fructe de mare și preparate de autor. Livrare în Chișinău. Str. Bernardazzi 64.",
+        oyster_page: 'Mai multe despre stridia',
         title: "Stridii în Chișinău — meniu și prețuri | Oyster's LAB", h1: 'Stridii și fructe de mare în Chișinău',
         ab_nav: 'Acțiuni rapide', ab_call: 'Sunați', ab_del: 'Livrare',
         ab_call_aria: 'Sunați: 076 870 870', ab_wa_aria: 'Rezervați o masă prin WhatsApp', ab_tg_aria: 'Scrieți-ne pe Telegram', ab_viber_aria: 'Scrieți-ne pe Viber', ab_del_aria: 'Livrare: condiții și prețuri',
@@ -680,6 +689,7 @@ const UI = {
         unavailable: 'Unavailable',
         prev: 'Previous', next: 'Next', back_top: 'Back to top', close: 'Close',
         prices_note: 'Prices are in Moldovan lei (MDL).',
+        meta_desc: "Oyster's LAB menu and prices: 12 kinds of oysters from France and Ireland, seafood and signature dishes. Delivery across Chișinău. 64 Bernardazzi St.",
         title: "Oysters in Chișinău — menu and prices | Oyster's LAB", h1: 'Oysters and seafood in Chișinău',
         ab_nav: 'Quick actions', ab_call: 'Call', ab_del: 'Delivery',
         ab_call_aria: 'Call: 076 870 870', ab_wa_aria: 'Book a table via WhatsApp', ab_tg_aria: 'Message us on Telegram', ab_viber_aria: 'Message us on Viber', ab_del_aria: 'Delivery: terms and prices',
@@ -718,6 +728,9 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const CACHE_KEY = 'ol_menu_cache_v1';
 const LANG_KEY = 'ol_lang';
 const WA_URL = 'https://wa.me/37376870870?text=';
+// /ro и /en — отдельные адреса главной (и /ro/...): язык из адреса важнее сохранённого.
+const PATH_LANG = (location.pathname.match(/^\/(ro|en)(?:\/|$)/) || [])[1];
+const HOME_PATH = { ru: '/', ro: '/ro', en: '/en' };
 
 let currentLang = detectLang();
 let currentSection = 'food';
@@ -739,6 +752,7 @@ function storageGet(key) { try { return localStorage.getItem(key); } catch { ret
 function storageSet(key, val) { try { localStorage.setItem(key, val); } catch { /* приватный режим */ } }
 
 function detectLang() {
+    if (PATH_LANG) return PATH_LANG;
     const saved = storageGet(LANG_KEY);
     if (LANGS.includes(saved)) return saved;
     const nav = (navigator.languages || [navigator.language || '']).map(l => String(l).slice(0, 2).toLowerCase());
@@ -894,7 +908,7 @@ async function loadData({ force = false } = {}) {
             const d = JSON.parse(ssr.textContent);
             ssr.remove();
             applyData(d.oysters, d.categories, d.items);
-            if (currentLang === 'ru') hydrateAll(); else renderAll();
+            if (currentLang === (d.lang || 'ru')) hydrateAll(); else renderAll();
             return;
         } catch (e) { console.error('Битые данные меню в странице:', e); }
     }
@@ -1032,6 +1046,8 @@ function renderCards() {
                         </li>`).join('')}
                 </ol>
             </section>` : ''}
+
+            ${t.oyster_page ? `<a class="oyster-page-link" href="${currentLang === 'ru' ? '' : '/' + currentLang}/oysters/${esc(encodeURIComponent(o.id))}">${esc(t.oyster_page)} ${esc(o.name)} →</a>` : ''}
 
             ${OYSTERS.length > 1 ? `
             <nav class="oyster-pager" aria-label="${esc(t.oysters_list)}">
@@ -1352,7 +1368,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateStickyMetrics);
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+        setLanguage(btn.dataset.lang);
+        // Адрес следует за языком (/, /ro, /en), чтобы ссылкой можно было поделиться и перезагрузка не сбрасывала язык.
+        if (/^\/(ro|en)?\/?$/.test(location.pathname)) history.replaceState(null, '', HOME_PATH[currentLang] + location.search + location.hash);
+    }));
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchSection(btn.dataset.section)));
     $('brandLink').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     $('toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

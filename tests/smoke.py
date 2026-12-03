@@ -53,21 +53,33 @@ def get(url, headers=None):
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def render_menu(host, fail=False):
-    """Run api/menu-page.js (what Vercel serves at /) through tests/render-menu.mjs -> (status line, html)."""
-    out = subprocess.run(["node", os.path.join(ROOT, "tests", "render-menu.mjs"), host] + (["--fail"] if fail else []),
+def render_menu(host, fail=False, fn="menu-page", query=""):
+    """Run an api/ page function (api/menu-page.js is what Vercel serves at /) through tests/render-menu.mjs -> (status line, html)."""
+    out = subprocess.run(["node", os.path.join(ROOT, "tests", "render-menu.mjs"), host, "--fn", fn, "--query", query] + (["--fail"] if fail else []),
                          capture_output=True, check=True, timeout=30, cwd=ROOT).stdout.decode("utf-8")
     head, _, page = out.partition("\n")
     return head, page
 
 
+with open(os.path.join(ROOT, "vercel.json"), encoding="utf-8") as _f:
+    # vercel.json rewrites to api/ functions, e.g. "/ro/oysters/:id" -> "/api/oyster-page?id=:id&lang=ro"
+    REWRITES = [(re.compile("^" + re.sub(r":(\w+)", r"(?P<\1>[^/]+)", r["source"]) + "$"), r["destination"])
+                for r in json.load(_f)["rewrites"] if r["destination"].startswith("/api/")]
+
+
 class CleanUrls(SimpleHTTPRequestHandler):
-    """Minimal stand-in for Vercel: / -> api/menu-page.js (vercel.json rewrite), cleanUrls /about -> about.html."""
+    """Minimal stand-in for Vercel: vercel.json rewrites to api/*.js page functions, cleanUrls /about -> about.html."""
     def do_GET(self):
-        if urlparse(self.path).path != "/":
+        path = urlparse(self.path).path
+        hit = next(((m, dest) for rx, dest in REWRITES if (m := rx.match(path))), None)
+        if not hit:
             return super().do_GET()
-        body = render_menu(self.headers["Host"])[1].encode("utf-8")
-        self.send_response(200)
+        m, dest = hit
+        dest = re.sub(r":(\w+)", lambda g: m.group(g.group(1)), dest)
+        fn, _, query = dest[len("/api/"):].partition("?")
+        status, body = render_menu(self.headers["Host"], fn=fn, query=query)
+        body = body.encode("utf-8")
+        self.send_response(int(status.split()[0]))
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
