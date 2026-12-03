@@ -1,4 +1,4 @@
-// Страница одной устрицы: /oysters/<id> (RU) и /ro/oysters/<id> (RO), rewrite в vercel.json -> ?id=&lang=.
+// Страница одной устрицы: /oysters/<id> (RU), /ro/oysters/<id> (RO), /en/oysters/<id> (EN), rewrite в vercel.json -> ?id=&lang=.
 // Данные — та же таблица oysters, что и в меню; всё из базы экранируется (в текстах разрешены только <strong>/<b>/<em>/<i>/<br>, как в меню).
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,7 +9,7 @@ const ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
 
 const T = {
   ru: {
-    prefix: '', h1: 'Устрицы', menu: 'Меню', oysters: 'Устрицы', unit: 'за шт.', unavailable: 'Нет в наличии',
+    prefix: '', h1: n => `Устрицы ${n}`, menu: 'Меню', oysters: 'Устрицы', unit: 'за шт.', unavailable: 'Нет в наличии',
     taste: 'Вкусовой профиль', of10: 'из 10', sal: 'Солёность', iod: 'Йодистость', sw: 'Сладость', meat: 'Мясистость',
     origin: 'Происхождение', facts: 'Интересные факты', others: 'Другие устрицы в меню',
     call: 'Позвонить: 076 870 870', wa_text: n => `Здравствуйте! Хочу заказать устрицы ${n}.`,
@@ -17,6 +17,7 @@ const T = {
     del_text: 'Устрицы откроем заранее и привезём на льду, с лимоном и соусом миньонет. Доставка — 100 MDL, от 1000 MDL — бесплатно. Оплата при получении.',
     del_link: 'Условия доставки', del_article: 'Как мы доставляем устрицы',
     back: 'Открыть в меню', eat: 'Как правильно есть устрицы', wine: 'Какое вино подходит к устрицам',
+    blog: { del: '/blog/dostavka-ustric-kishinev', eat: '/blog/kak-est-ustricy', wine: '/blog/vino-k-ustricam' },
     title: (n, terroir, price) => `Устрицы ${n} — ${terroir ? terroir + ', ' : ''}${price} MDL | Oyster's LAB`,
     desc_tail: 'Ресторан и доставка по Кишинёву.',
     ab_nav: 'Быстрые действия', ab_call: 'Позвонить', ab_del: 'Доставка', ab_call_aria: 'Позвонить: 076 870 870',
@@ -26,14 +27,15 @@ const T = {
     nf_title: 'Устрица не найдена', nf_text: 'Такой устрицы нет в меню. Посмотрите весь список:', err_title: 'Страница временно недоступна', err_text: 'Попробуйте обновить страницу через минуту.'
   },
   ro: {
-    prefix: '/ro', h1: 'Stridii', menu: 'Meniu', oysters: 'Stridii', unit: 'per buc.', unavailable: 'Indisponibil',
+    prefix: '/ro', h1: n => `Stridii ${n}`, menu: 'Meniu', oysters: 'Stridii', unit: 'per buc.', unavailable: 'Indisponibil',
     taste: 'Profil gustativ', of10: 'din 10', sal: 'Salinitate', iod: 'Iod', sw: 'Dulceață', meat: 'Cărnozitate',
     origin: 'Origine', facts: 'Fapte interesante', others: 'Alte stridii din meniu',
     call: 'Sunați: 076 870 870', wa_text: n => `Bună ziua! Aș dori să comand stridii ${n}.`,
     del_title: 'Livrare în Chișinău',
     del_text: 'Deschidem stridiile în prealabil și le aducem pe gheață, cu lămâie și sos mignonette. Livrarea costă 100 MDL, gratuit de la 1000 MDL. Plata la primire.',
-    del_link: 'Condiții de livrare', del_article: null,
-    back: 'Deschide în meniu', eat: null, wine: null,
+    del_link: 'Condiții de livrare', del_article: 'Cum livrăm stridiile',
+    back: 'Deschide în meniu', eat: 'Cum se mănâncă stridiile corect', wine: 'Ce vin se potrivește cu stridiile',
+    blog: { del: '/ro/blog/livrare-stridii-chisinau', eat: '/ro/blog/cum-se-mananca-stridiile', wine: '/ro/blog/vin-la-stridii' },
     title: (n, terroir, price) => `Stridii ${n} — ${terroir ? terroir + ', ' : ''}${price} MDL | Oyster's LAB`,
     desc_tail: 'Restaurant și livrare în Chișinău.',
     ab_nav: 'Acțiuni rapide', ab_call: 'Sunați', ab_del: 'Livrare', ab_call_aria: 'Sunați: 076 870 870',
@@ -41,6 +43,24 @@ const T = {
     ab_wa_text: "Bună ziua! Aș dori să rezerv o masă la Oyster's Lab pentru … persoane, data și ora: …",
     addr: 'str. Alexandru Bernardazzi, 64, Chișinău', hours: 'Lu–Vi 12–22 · Sâ–Du 11–22',
     nf_title: 'Stridia nu a fost găsită', nf_text: 'Această stridie nu este în meniu. Vedeți lista completă:', err_title: 'Pagina este temporar indisponibilă', err_text: 'Reîncărcați pagina peste un minut.'
+  },
+  en: {
+    prefix: '/en', h1: n => `${n} oysters`, menu: 'Menu', oysters: 'Oysters', unit: 'each', unavailable: 'Unavailable',
+    taste: 'Taste profile', of10: 'out of 10', sal: 'Salinity', iod: 'Iodine', sw: 'Sweetness', meat: 'Meatiness',
+    origin: 'Origin', facts: 'Interesting facts', others: 'More oysters on the menu',
+    call: 'Call: 076 870 870', wa_text: n => `Hello! I'd like to order ${n} oysters.`,
+    del_title: 'Delivery in Chișinău',
+    del_text: 'We open the oysters in advance and bring them on ice, with lemon and mignonette sauce. Delivery is 100 MDL, free from 1000 MDL. Pay on delivery.',
+    del_link: 'Delivery terms', del_article: 'How we deliver oysters',
+    back: 'Open in the menu', eat: 'How to eat oysters', wine: 'What wine goes with oysters',
+    blog: { del: '/en/blog/oyster-delivery-chisinau', eat: '/en/blog/how-to-eat-oysters', wine: '/en/blog/wine-with-oysters' },
+    title: (n, terroir, price) => `${n} oysters — ${terroir ? terroir + ', ' : ''}${price} MDL | Oyster's LAB Chisinau`,
+    desc_tail: 'Restaurant and delivery in Chișinău.',
+    ab_nav: 'Quick actions', ab_call: 'Call', ab_del: 'Delivery', ab_call_aria: 'Call: 076 870 870',
+    ab_wa_aria: 'Book a table via WhatsApp', ab_tg_aria: 'Message us on Telegram', ab_viber_aria: 'Message us on Viber', ab_del_aria: 'Delivery: terms and prices',
+    ab_wa_text: "Hello! I'd like to book a table at Oyster's Lab for … people, date and time: …",
+    addr: '64 Alexandru Bernardazzi St., Chișinău', hours: 'Mon–Fri 12–22 · Sat–Sun 11–22',
+    nf_title: 'Oyster not found', nf_text: 'This oyster is not on the menu. See the full list:', err_title: 'Page temporarily unavailable', err_text: 'Please reload the page in a minute.'
   }
 };
 
@@ -106,7 +126,7 @@ ${canonical ? `    <link rel="canonical" href="${canonical}">\n${alternates}    
     <meta property="og:description" content="${esc(desc)}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:image" content="${SITE}/og.jpg">
-    <meta property="og:locale" content="${lang === 'ro' ? 'ro_RO' : 'ru_RU'}">
+    <meta property="og:locale" content="${{ ru: 'ru_RU', ro: 'ro_RO', en: 'en_US' }[lang]}">
     <meta property="og:site_name" content="Oyster's LAB">
     <meta name="twitter:card" content="summary_large_image">\n` : '    <meta name="robots" content="noindex">\n'}    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -132,7 +152,7 @@ ${body}
         <div>from the seabed</div>
         <nav class="foot-links" aria-label="Links">
             <a href="${t.prefix || '/'}">${esc(t.menu)}</a>
-            <a href="/about#delivery">${esc(t.ab_del)}</a>
+            <a href="${t.prefix}/about#delivery">${esc(t.ab_del)}</a>
             <a href="https://www.instagram.com/oysters_lab/" target="_blank" rel="noopener">Instagram</a>
             <a href="tel:+37376870870">076 870 870</a>
         </nav>
@@ -144,7 +164,7 @@ ${body}
     <a href="${esc(wa)}" target="_blank" rel="noopener" aria-label="${esc(t.ab_wa_aria)}">${ICON.wa}<span>WhatsApp</span></a>
     <a href="https://t.me/+37376870870" target="_blank" rel="noopener" aria-label="${esc(t.ab_tg_aria)}">${ICON.tg}<span>Telegram</span></a>
     <a href="viber://chat?number=%2B37376870870" aria-label="${esc(t.ab_viber_aria)}">${ICON.viber}<span>Viber</span></a>
-    <a href="/about#delivery" aria-label="${esc(t.ab_del_aria)}">${ICON.truck}<span>${esc(t.ab_del)}</span></a>
+    <a href="${t.prefix}/about#delivery" aria-label="${esc(t.ab_del_aria)}">${ICON.truck}<span>${esc(t.ab_del)}</span></a>
 </nav>
 </body>
 </html>`;
@@ -168,7 +188,7 @@ export function renderOyster(o, all, lang, { optimizeImages = true, article = ''
   const others = all.filter(x => x.id !== o.id && ID_RE.test(String(x.id)));
 
   const jsonld = [{
-    '@context': 'https://schema.org', '@type': 'Product', name: `${t.h1} ${name}`, description: plain(desc) || undefined,
+    '@context': 'https://schema.org', '@type': 'Product', name: t.h1(name), description: plain(desc) || undefined,
     image: img || `${SITE}/og.jpg`, url: canonical, category: 'Oysters',
     offers: { '@type': 'Offer', price: String(Number(o.price) || 0), priceCurrency: 'MDL', url: canonical,
       availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
@@ -179,7 +199,7 @@ export function renderOyster(o, all, lang, { optimizeImages = true, article = ''
       { '@type': 'ListItem', position: 2, name, item: canonical }
     ]
   }];
-  const alternates = ['ru', 'ro'].map(l => `    <link rel="alternate" hreflang="${l}" href="${url(l)}">\n`).join('') +
+  const alternates = ['ru', 'ro', 'en'].map(l => `    <link rel="alternate" hreflang="${l}" href="${url(l)}">\n`).join('') +
     `    <link rel="alternate" hreflang="x-default" href="${url('ru')}">\n`;
 
   const meters = ['sal', 'iod', 'sw', 'meat'].map(k => {
@@ -191,10 +211,10 @@ export function renderOyster(o, all, lang, { optimizeImages = true, article = ''
   const body = `<div class="wrap">
     <nav class="crumbs" aria-label="breadcrumbs"><a href="${t.prefix || '/'}">${esc(t.menu)}</a> › <a href="${menuHref}">${esc(t.oysters)}</a> › ${esc(name)}</nav>
     <div class="badges">${o.badge ? `<span class="badge">${esc(o.badge)}</span>` : ''}${available ? '' : `<span class="badge danger">${esc(t.unavailable)}</span>`}</div>
-    <h1>${esc(t.h1)} ${esc(name)}</h1>
+    <h1>${esc(t.h1(name))}</h1>
     ${terroir ? `<p class="terroir">${esc(terroir)}</p>` : ''}
     <p class="price"><b>${price(o.price)}</b><span class="cur">MDL</span><span>${esc(t.unit)}</span></p>
-    ${imgSrc ? `<div class="photo"><img src="${esc(imgSrc)}" alt="${esc(`${t.h1} ${name}`)}" width="1080" height="810" decoding="async"></div>` : ''}
+    ${imgSrc ? `<div class="photo"><img src="${esc(imgSrc)}" alt="${esc(t.h1(name))}" width="1080" height="810" decoding="async"></div>` : ''}
     <div class="cta">
         <a class="btn btn-gold" href="tel:+37376870870">${ICON.phone}<span>${esc(t.call)}</span></a>
         <a class="btn btn-ghost" href="${esc('https://wa.me/37376870870?text=' + encodeURIComponent(t.wa_text(name)))}" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp</span></a>
@@ -224,10 +244,10 @@ ${article}
         <h2>${esc(t.del_title)}</h2>
         <p>${esc(t.del_text)}</p>
         <ul class="links">
-            <li><a class="text-link" href="/about#delivery">${esc(t.del_link)}</a></li>
-            ${t.del_article ? `<li><a class="text-link" href="/blog/dostavka-ustric-kishinev">${esc(t.del_article)}</a></li>` : ''}
-            ${t.eat ? `<li><a class="text-link" href="/blog/kak-est-ustricy">${esc(t.eat)}</a></li>` : ''}
-            ${t.wine ? `<li><a class="text-link" href="/blog/vino-k-ustricam">${esc(t.wine)}</a></li>` : ''}
+            <li><a class="text-link" href="${t.prefix}/about#delivery">${esc(t.del_link)}</a></li>
+            <li><a class="text-link" href="${t.blog.del}">${esc(t.del_article)}</a></li>
+            <li><a class="text-link" href="${t.blog.eat}">${esc(t.eat)}</a></li>
+            <li><a class="text-link" href="${t.blog.wine}">${esc(t.wine)}</a></li>
             <li><a class="text-link" href="${menuHref}">${esc(t.back)} →</a></li>
         </ul>
     </section>
@@ -251,7 +271,7 @@ function message(lang, title, text) {
 }
 
 export default async function handler(req, res) {
-  const lang = req.query?.lang === 'ro' ? 'ro' : 'ru';
+  const lang = Object.hasOwn(T, req.query?.lang ?? '') ? req.query.lang : 'ru';
   const id = String(req.query?.id || '');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   let oysters;

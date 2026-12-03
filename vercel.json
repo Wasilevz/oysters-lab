@@ -34,6 +34,10 @@
     "api/oyster-page.js": {
       "includeFiles": "{menu.html,content/oysters/**}",
       "maxDuration": 10
+    },
+    "api/about-page.js": {
+      "includeFiles": "about.html",
+      "maxDuration": 10
     }
   },
   "redirects": [
@@ -63,6 +67,18 @@
     {
       "source": "/ro/oysters/:id",
       "destination": "/api/oyster-page?id=:id&lang=ro"
+    },
+    {
+      "source": "/en/oysters/:id",
+      "destination": "/api/oyster-page?id=:id&lang=en"
+    },
+    {
+      "source": "/ro/about",
+      "destination": "/api/about-page?lang=ro"
+    },
+    {
+      "source": "/en/about",
+      "destination": "/api/about-page?lang=en"
     }
   ],
   "headers": [

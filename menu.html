@@ -689,6 +689,7 @@ const UI = {
         unavailable: 'Unavailable',
         prev: 'Previous', next: 'Next', back_top: 'Back to top', close: 'Close',
         prices_note: 'Prices are in Moldovan lei (MDL).',
+        oyster_page: 'More about',
         meta_desc: "Oyster's LAB menu and prices: 12 kinds of oysters from France and Ireland, seafood and signature dishes. Delivery across Chișinău. 64 Bernardazzi St.",
         title: "Oysters in Chișinău — menu and prices | Oyster's LAB", h1: 'Oysters and seafood in Chișinău',
         ab_nav: 'Quick actions', ab_call: 'Call', ab_del: 'Delivery',
@@ -1128,7 +1129,7 @@ function renderFoodCards() {
     const container = $('food-cards-container');
     if (!FOOD_CATEGORIES.length) { container.innerHTML = emptyState(); return; }
 
-    const promo = `<a class="promo" href="/about#delivery">
+    const promo = `<a class="promo" href="${currentLang === 'ru' ? '' : '/' + currentLang}/about#delivery">
         <span class="promo-ico" aria-hidden="true">${ICONS.truck}</span>
         <span class="promo-text"><span class="promo-title" style="display:block">${esc(t.promo_t)}</span><span class="promo-sub" style="display:block">${esc(t.promo_s)}</span></span>
         <span class="promo-arrow" aria-hidden="true">${ICONS.arrow}</span></a>`;
@@ -1342,6 +1343,8 @@ function setLanguage(lang) {
     document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; if (t[k]) el.textContent = t[k]; });
     document.querySelectorAll('[data-t-aria]').forEach(el => { const k = el.dataset.tAria; if (t[k]) el.setAttribute('aria-label', t[k]); });
     document.querySelectorAll('.wa-link').forEach(a => { a.href = WA_URL + encodeURIComponent(t.wa_text); });
+    // Ссылки на «О нас» — на версию того же языка (/about, /ro/about, /en/about).
+    document.querySelectorAll('a[href*="/about"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace(/^(\/(ro|en))?\/about/, (lang === 'ru' ? '' : '/' + lang) + '/about')));
     if (OYSTERS.length || FOOD_CATEGORIES.length) {
         const y = window.scrollY;
         renderAll();

@@ -8,6 +8,10 @@
     <title>Oyster's LAB — французские устрицы в Кишинёве · доставка</title>
     <meta name="description" content="Oyster's LAB — самый широкий выбор французских устриц в Кишинёве. Ресторан на ул. Александру Бернардацци, 64, доставка по всему Кишинёву, устрицы на мероприятия, вино и просекко.">
     <link rel="canonical" href="https://www.oysters-lab.com/about">
+    <link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/about">
+    <link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/about">
+    <link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/about">
+    <link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/about">
     <meta property="og:type" content="restaurant">
     <meta property="og:title" content="Oyster's LAB — французские устрицы в Кишинёве">
     <meta property="og:description" content="Ресторан, доставка по Кишинёву и устрицы на мероприятия. Ул. Александру Бернардацци, 64.">
@@ -302,7 +306,7 @@
 
 <header class="topbar">
     <div class="wrap">
-        <a class="brand" href="/" aria-label="Oyster's LAB — меню">
+        <a class="brand" href="/" aria-label="Oyster's LAB — меню" data-t-aria="brand_aria">
             <span class="brand-mark" data-icon="logo" aria-hidden="true"></span>
             <span class="brand-name">Oyster's LAB</span>
         </a>
@@ -322,7 +326,7 @@
     <div class="hero">
         <div class="wrap hero-grid">
             <div>
-                <span class="status" id="openStatus"><span class="status-dot"></span><span id="openStatusText">Ул. Александру Бернардацци, 64</span></span>
+                <span class="status" id="openStatus"><span class="status-dot"></span><span id="openStatusText" data-t="addr_full">ул. Александру Бернардацци, 64</span></span>
                 <h1 data-t="hero_title">Французские <em>устрицы</em> в Кишинёве</h1>
                 <p class="hero-lead" data-t="hero_lead">Самый широкий выбор устриц в городе. Приходите к нам, заказывайте доставку или зовите нас с устрицами на ваш праздник.</p>
                 <div class="hero-ctas">
@@ -474,12 +478,12 @@
             <div class="find-grid reveal">
                 <div class="map">
                     <div class="map-fallback" data-t="map_loading">Карта загружается…</div>
-                    <iframe title="Oyster's LAB на карте" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    <iframe title="Oyster's LAB — Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                         src="https://www.google.com/maps?q=Oyster's+Lab,+Strada+Alexandru+Bernardazzi+64,+Chi%C8%99in%C4%83u&z=16&output=embed"></iframe>
                 </div>
                 <div class="panel">
                     <p class="addr"><span data-t="addr_full">ул. Александру Бернардацци, 64</span><small data-t="addr_city">Кишинёв, Молдова</small></p>
-                    <table class="hours" aria-label="Часы работы">
+                    <table class="hours" aria-label="Часы работы" data-t-aria="f_hours">
                         <tbody id="hoursTable"></tbody>
                     </table>
                     <div class="cta-row">
@@ -496,7 +500,7 @@
     <div class="wrap">
         <div class="foot-brand">Oyster's LAB</div>
         <div>from the seabed</div>
-        <nav class="foot-links" aria-label="Ссылки">
+        <nav class="foot-links" aria-label="Ссылки" data-t-aria="foot_nav">
             <a href="/" data-t="nav_menu">Меню</a>
             <a href="#delivery" data-t="cta_delivery">Доставка</a>
             <a href="#find" data-t="find_eyebrow">Как нас найти</a>
@@ -521,6 +525,9 @@ const SUPABASE_URL = 'https://lgtgzazoqzenedgzbzmf.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxndGd6YXpvcXplbmVkZ3piem1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg2OTYyMjksImV4cCI6MjEwNDI3MjIyOX0.9eH14E5PbaM2PTkW9o7m2f9pCzFYdVF0NXVxZ-X57AQ';
 const LANG_KEY = 'ol_lang';
 const LANGS = ['ru', 'ro', 'en'];
+// /ro/about и /en/about отдаются уже переведёнными (api/about-page.js): язык из адреса важнее сохранённого.
+const PATH_LANG = (location.pathname.match(/^\/(ro|en)\//) || [])[1];
+const ABOUT_PATH = { ru: '/about', ro: '/ro/about', en: '/en/about' };
 
 const S = (p, w = 22, sw = 1.6) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS = {
@@ -556,6 +563,8 @@ const T = {
         days: ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'], title: 'Oyster\'s LAB — французские устрицы в Кишинёве · доставка'
     },
     ro: {
+        meta_desc: "Oyster's LAB — cea mai largă selecție de stridii franțuzești din Chișinău. Restaurant pe str. Alexandru Bernardazzi, 64, livrare de stridii în tot Chișinăul, stridii la evenimente, vin și prosecco.",
+        brand_aria: "Oyster's LAB — meniu", foot_nav: 'Linkuri',
         nav_menu: 'Meniu', hero_eyebrow: 'Chișinău · deschis zilnic',
         hero_title: 'Stridii <em>franțuzești</em> în Chișinău',
         hero_lead: 'Cea mai largă selecție de stridii din oraș. Veniți la noi, comandați livrare sau chemați-ne cu stridii la evenimentul vostru.',
@@ -585,9 +594,11 @@ const T = {
         wa_text: "Bună ziua! Aș dori să rezerv o masă la Oyster's Lab pentru … persoane, data și ora: …",
         wd: 'Luni – vineri', we: 'Sâmbătă – duminică',
         open_now: 'Deschis acum · până la {t}', closed_now: 'Închis · deschidem {d} la {t}', today: 'azi', tomorrow: 'mâine',
-        days: ['Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă','Duminică'], title: 'Oyster\'s LAB — stridii franțuzești în Chișinău · livrare'
+        days: ['Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă','Duminică'], title: "Stridii franțuzești în Chișinău — restaurant și livrare | Oyster's LAB"
     },
     en: {
+        meta_desc: "Oyster's LAB — the widest choice of French oysters in Chisinau (Chișinău). Restaurant at 64 Alexandru Bernardazzi St., oyster delivery across the city, oysters for events, wine and prosecco.",
+        brand_aria: "Oyster's LAB — menu", foot_nav: 'Links',
         nav_menu: 'Menu', hero_eyebrow: 'Chișinău · open daily',
         hero_title: 'French <em>oysters</em> in Chișinău',
         hero_lead: 'The widest selection of oysters in town. Visit us, order delivery, or invite us with oysters to your celebration.',
@@ -617,7 +628,7 @@ const T = {
         wa_text: "Hello! I'd like to book a table at Oyster's Lab for … people, date and time: …",
         wd: 'Monday – Friday', we: 'Saturday – Sunday',
         open_now: 'Open now · until {t}', closed_now: 'Closed · opens {d} at {t}', today: 'today', tomorrow: 'tomorrow',
-        days: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], title: 'Oyster\'s LAB — French oysters in Chișinău · delivery'
+        days: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], title: "French oysters in Chisinau — restaurant and delivery | Oyster's LAB"
     }
 };
 
@@ -677,6 +688,7 @@ function setLang(l) {
 }
 
 function detectLang() {
+    if (PATH_LANG) return PATH_LANG;
     const saved = storageGet(LANG_KEY);
     if (LANGS.includes(saved)) return saved;
     // Язык браузера не учитываем, как и на главной: Google (en-US) должен видеть страницу на русском.
@@ -723,7 +735,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; if (T.ru[k] == null) T.ru[k] = el.innerHTML; });
     document.querySelectorAll('[data-t-aria]').forEach(el => { const k = el.dataset.tAria; if (T.ru[k] == null) T.ru[k] = el.getAttribute('aria-label'); });
 
-    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    // Переключатель ведёт на адрес страницы на этом языке (как /, /ro, /en на главной): там всё уже переведено на сервере.
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+        storageSet(LANG_KEY, b.dataset.lang);
+        location.assign(ABOUT_PATH[b.dataset.lang] + location.hash);
+    }));
     setLang(detectLang());
     setInterval(renderStatus, 60000);
 

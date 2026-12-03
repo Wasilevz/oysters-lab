@@ -82,7 +82,8 @@ function localizeHead(html, lang, t) {
     .replace(/(data-t="(\w+)"[^>]*>)([^<]*)</g, (m, open, k, text) => t[k] ? `${open}${escAttr(t[k])}<` : m)
     .replace(/aria-label="[^"]*"( data-t-aria="(\w+)")/g, (m, rest, k) => t[k] ? `aria-label="${escAttr(t[k])}"${rest}` : m)
     .replace(/(data-lang="(\w+)" aria-pressed=")\w+"/g, (m, a, l) => `${a}${l === lang}"`)
-    .replace(/(class="wa-link" href="https:\/\/wa\.me\/37376870870\?text=)[^"]*"/g, (m, a) => `${a}${escAttr(encodeURIComponent(t.wa_text))}"`);
+    .replace(/(class="wa-link" href="https:\/\/wa\.me\/37376870870\?text=)[^"]*"/g, (m, a) => `${a}${escAttr(encodeURIComponent(t.wa_text))}"`)
+    .replace(/href="\/about/g, `href="${HOME_PATH[lang]}/about`);  // «О нас» на том же языке
 }
 
 export function renderMenu(html, data, origin, lang = 'ru') {
