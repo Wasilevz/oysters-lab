@@ -34,6 +34,7 @@ svg { flex-shrink: 0; }
 .lang-switch a { display: grid; place-items: center; color: var(--muted); font-size: .75rem; font-weight: 700; min-width: 34px; height: 34px; border-radius: 999px; text-decoration: none; }
 .lang-switch a[aria-current] { background: var(--gold-dim); color: var(--gold-light); box-shadow: inset 0 0 0 1px var(--gold-line); }
 @media (max-width: 359px) { .brand-name { display: none; } }
+@media (max-width: 379px) { .cta .btn svg { display: none; } .cta .btn { min-width: 0; } }
 
 /* Текст */
 main { padding: 22px 0 0; }
