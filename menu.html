@@ -900,12 +900,20 @@ function hydrateAll() {
 }
 
 async function fetchJson(path, signal) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
-        signal
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
-    return res.json();
+    try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+            headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+            signal
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
+        return await res.json();
+    } catch (e) {
+        // Supabase недоступен — снимок меню с нашего же сайта (как в api/menu-page.js).
+        const k = { oysters: 'oysters', food_categories: 'categories', food_items: 'items' }[path.split('?')[0]];
+        const snap = await fetch('/data/menu.json', { signal });
+        if (!k || !snap.ok) throw e;
+        return (await snap.json())[k];
+    }
 }
 
 // Стратегия stale-while-revalidate: показываем меню из кэша мгновенно,

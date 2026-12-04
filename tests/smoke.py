@@ -131,8 +131,12 @@ def main():
     sb_key = re.search(r"SUPABASE_ANON_KEY\s*=\s*'([^']+)'", index_html).group(1)
     def sb(path):
         status, _, body = get(f"{sb_url}/rest/v1/{path}", {"apikey": sb_key, "Authorization": f"Bearer {sb_key}"})
-        assert status == 200, f"supabase {path}: HTTP {status}"
-        return json.loads(body)
+        if status == 200:
+            return json.loads(body)
+        print(f"  note: supabase {path}: HTTP {status}, comparing against data/menu.json (the site's fallback)")
+        with open(os.path.join(ROOT, "data", "menu.json"), encoding="utf-8") as f:
+            snap = json.load(f)
+        return snap[{"oysters": "oysters", "food_categories": "categories", "food_items": "items"}[path.split("?")[0]]]
     oysters = sb("oysters?select=*")
     cats = sb("food_categories?select=*&order=sort_order.asc")
     items = sb("food_items?select=*&order=sort_order.asc")
@@ -404,12 +408,13 @@ def main():
             assert page.locator("#sheetName").inner_text().strip(), "dish sheet without a name"
             page.context.close()
 
-        @check("13. fallback: Supabase down -> api/menu-page.js returns plain menu.html, not edge-cached")
+        @check("13. fallback: Supabase down -> menu and oyster pages render from data/menu.json")
         def _():
             head, body = render_menu("127.0.0.1", fail=True)
-            assert head == "200 public, max-age=0, must-revalidate", head
-            with open(os.path.join(ROOT, "menu.html"), encoding="utf-8", newline="") as f:
-                assert body == f.read(), "fallback body differs from menu.html"
+            assert head.startswith("200 "), head
+            assert 'id="menu-data"' in body and "Gillardeau" in body, "menu not rendered from snapshot"
+            head, body = render_menu("127.0.0.1", fail=True, fn="oyster-page", query="id=gillardeau")
+            assert head.startswith("200 ") and "Gillardeau" in body, head
 
         if is_local:
             @check("13. fallback page (/menu = plain menu.html) still loads the menu client-side")

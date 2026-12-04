@@ -22,10 +22,20 @@ export function loadTemplate() {
 export async function sbGet(html, p, signal = AbortSignal.timeout(TIMEOUT_MS)) {
   const url = html.match(/SUPABASE_URL = '([^']+)'/)[1];
   const key = html.match(/SUPABASE_ANON_KEY = '([^']+)'/)[1];
-  const r = await fetch(`${url}/rest/v1/${p}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal });
-  if (!r.ok) throw new Error(`HTTP ${r.status} for ${p}`);
-  return r.json();
+  try {
+    const r = await fetch(`${url}/rest/v1/${p}`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status} for ${p}`);
+    return await r.json();
+  } catch (e) {
+    // Supabase недоступен (лимит Free-тарифа, сбой) — меню из снимка data/menu.json, чтобы QR у столов не вели в пустоту.
+    const k = SNAP_KEY[p.split('?')[0]];
+    if (!k) throw e;
+    console.error('[sbGet] snapshot fallback:', e && e.message);
+    return JSON.parse(await readFile(SNAPSHOT, 'utf8'))[k];
+  }
 }
+const SNAPSHOT = path.join(process.cwd(), 'data/menu.json');
+const SNAP_KEY = { oysters: 'oysters', food_categories: 'categories', food_items: 'items' };
 
 // Пустые контейнеры в шаблоне, которые клиент заполняет через $(id).innerHTML.
 const SLOTS = ['food-tabs', 'food-cards-container', 'tabs', 'cards-container'];

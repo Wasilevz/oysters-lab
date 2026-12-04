@@ -28,11 +28,11 @@
       "maxDuration": 60
     },
     "api/menu-page.js": {
-      "includeFiles": "menu.html",
+      "includeFiles": "{menu.html,data/menu.json}",
       "maxDuration": 10
     },
     "api/oyster-page.js": {
-      "includeFiles": "{menu.html,content/oysters/**}",
+      "includeFiles": "{menu.html,data/menu.json,content/oysters/**}",
       "maxDuration": 10
     },
     "api/about-page.js": {
