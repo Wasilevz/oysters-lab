@@ -42,6 +42,10 @@
     "api/about-page.js": {
       "includeFiles": "about.html",
       "maxDuration": 10
+    },
+    "api/seafood-page.js": {
+      "includeFiles": "{menu.html,data/menu.json,content/seafood/**}",
+      "maxDuration": 10
     }
   },
   "redirects": [
@@ -83,6 +87,54 @@
     {
       "source": "/en/about",
       "destination": "/api/about-page?lang=en"
+    },
+    {
+      "source": "/moreprodukty-kishinev",
+      "destination": "/api/seafood-page?p=moreprodukty-kishinev"
+    },
+    {
+      "source": "/krevetki-kishinev",
+      "destination": "/api/seafood-page?p=krevetki-kishinev"
+    },
+    {
+      "source": "/midii-kishinev",
+      "destination": "/api/seafood-page?p=midii-kishinev"
+    },
+    {
+      "source": "/plato-moreproduktov",
+      "destination": "/api/seafood-page?p=plato-moreproduktov"
+    },
+    {
+      "source": "/ro/fructe-de-mare-chisinau",
+      "destination": "/api/seafood-page?p=ro/fructe-de-mare-chisinau"
+    },
+    {
+      "source": "/ro/creveti-chisinau",
+      "destination": "/api/seafood-page?p=ro/creveti-chisinau"
+    },
+    {
+      "source": "/ro/midii-chisinau",
+      "destination": "/api/seafood-page?p=ro/midii-chisinau"
+    },
+    {
+      "source": "/ro/platou-fructe-de-mare-chisinau",
+      "destination": "/api/seafood-page?p=ro/platou-fructe-de-mare-chisinau"
+    },
+    {
+      "source": "/en/seafood-chisinau",
+      "destination": "/api/seafood-page?p=en/seafood-chisinau"
+    },
+    {
+      "source": "/en/shrimp-chisinau",
+      "destination": "/api/seafood-page?p=en/shrimp-chisinau"
+    },
+    {
+      "source": "/en/mussels-chisinau",
+      "destination": "/api/seafood-page?p=en/mussels-chisinau"
+    },
+    {
+      "source": "/en/seafood-platter-chisinau",
+      "destination": "/api/seafood-page?p=en/seafood-platter-chisinau"
     }
   ],
   "headers": [

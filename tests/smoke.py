@@ -544,7 +544,7 @@ def main():
                    "/krevetki-kishinev", "/ro/creveti-chisinau", "/en/shrimp-chisinau",
                    "/midii-kishinev", "/ro/midii-chisinau", "/en/mussels-chisinau",
                    "/plato-moreproduktov", "/ro/platou-fructe-de-mare-chisinau", "/en/seafood-platter-chisinau"]
-        @check("17d. seafood pages: 200, one H1, self-canonical, 3 hreflang + x-default, menu links to hub")
+        @check("17d. seafood pages: 200, one H1, self-canonical, 3 hreflang + x-default, DB prices, menu links to hub")
         def _():
             bad = []
             for path in SEAFOOD:
@@ -552,6 +552,12 @@ def main():
                 canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
                 if status != 200 or raw.count("<h1") != 1 or not canon or canon.group(1) != SITE + path                         or raw.count('rel="alternate" hreflang=') != 4 or '"@type":"BreadcrumbList"' not in raw:
                     bad.append(f"{path}: {status}")
+                if "[[p:" in raw or re.search(r"(см\. меню|vezi meniul|see the menu)", raw):
+                    bad.append(f"{path}: unfilled price")
+            # prices come from the admin (DB), never from page text
+            platter = next(i for i in items if i["id"] == "seafood-platter")
+            if f'{platter["price"]} MDL' not in get(base + "/plato-moreproduktov")[2]:
+                bad.append(f"/plato-moreproduktov lacks DB price {platter['price']} MDL")
             for hub, home in zip(SEAFOOD[:3], ("/", "/ro", "/en")):
                 if f'href="{hub}"' not in get(base + home)[2]:
                     bad.append(f"{home} has no link to {hub}")
