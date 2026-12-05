@@ -480,4 +480,100 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/wines"/>
     <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.oysters-lab.com/moreprodukty-kishinev</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/moreprodukty-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/fructe-de-mare-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/seafood-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/moreprodukty-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/fructe-de-mare-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/moreprodukty-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/fructe-de-mare-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/seafood-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/moreprodukty-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en/seafood-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/moreprodukty-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/fructe-de-mare-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/seafood-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/moreprodukty-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/krevetki-kishinev</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/krevetki-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/creveti-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/shrimp-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/krevetki-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/creveti-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/krevetki-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/creveti-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/shrimp-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/krevetki-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en/shrimp-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/krevetki-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/creveti-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/shrimp-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/krevetki-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/midii-kishinev</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/midii-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/midii-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/mussels-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/midii-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/midii-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/midii-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/midii-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/mussels-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/midii-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en/mussels-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/midii-kishinev"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/midii-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/mussels-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/midii-kishinev"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/plato-moreproduktov</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/plato-moreproduktov"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/platou-fructe-de-mare-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/seafood-platter-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/plato-moreproduktov"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/ro/platou-fructe-de-mare-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/plato-moreproduktov"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/platou-fructe-de-mare-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/seafood-platter-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/plato-moreproduktov"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oysters-lab.com/en/seafood-platter-chisinau</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.oysters-lab.com/plato-moreproduktov"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://www.oysters-lab.com/ro/platou-fructe-de-mare-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oysters-lab.com/en/seafood-platter-chisinau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oysters-lab.com/plato-moreproduktov"/>
+    <lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>

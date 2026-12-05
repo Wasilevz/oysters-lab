@@ -1195,6 +1195,7 @@ function renderFoodCards() {
                     ${subtitle ? `<p class="section-subtitle">${esc(subtitle)}</p>` : ''}
                 </div>
                 <div class="dish-grid">${itemsHtml}</div>
+                ${cat.key === 'seafood' ? `<a class="oyster-page-link" href="${({ ru: '/moreprodukty-kishinev', ro: '/ro/fructe-de-mare-chisinau', en: '/en/seafood-chisinau' })[currentLang]}">${({ ru: 'Подробнее о морепродуктах', ro: 'Mai multe despre fructe de mare', en: 'More about our seafood' })[currentLang]} →</a>` : ''}
             </section>`;
     }).join('');
 

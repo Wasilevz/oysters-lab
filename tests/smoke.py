@@ -539,6 +539,24 @@ def main():
                     bad.append(f"{home} has no link to {path}")
             assert not bad, bad
 
+        # 17d. Seafood pages: hub + shrimp/mussels/platter, hreflang trio, hub linked from menu seafood section
+        SEAFOOD = ["/moreprodukty-kishinev", "/ro/fructe-de-mare-chisinau", "/en/seafood-chisinau",
+                   "/krevetki-kishinev", "/ro/creveti-chisinau", "/en/shrimp-chisinau",
+                   "/midii-kishinev", "/ro/midii-chisinau", "/en/mussels-chisinau",
+                   "/plato-moreproduktov", "/ro/platou-fructe-de-mare-chisinau", "/en/seafood-platter-chisinau"]
+        @check("17d. seafood pages: 200, one H1, self-canonical, 3 hreflang + x-default, menu links to hub")
+        def _():
+            bad = []
+            for path in SEAFOOD:
+                status, _, raw = get(base + path)
+                canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
+                if status != 200 or raw.count("<h1") != 1 or not canon or canon.group(1) != SITE + path                         or raw.count('rel="alternate" hreflang=') != 4 or '"@type":"BreadcrumbList"' not in raw:
+                    bad.append(f"{path}: {status}")
+            for hub, home in zip(SEAFOOD[:3], ("/", "/ro", "/en")):
+                if f'href="{hub}"' not in get(base + home)[2]:
+                    bad.append(f"{home} has no link to {hub}")
+            assert not bad, bad
+
         # 18. Sitemap
         @check("18. every sitemap.xml URL returns 200")
         def _():
@@ -548,7 +566,7 @@ def main():
             assert not bad, bad
 
         # 19. New pages: no horizontal scroll at 320px, action bar
-        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}", f"/en/oysters/{oysters[1]['id']}", "/ro/about", "/en/about"] + ARTICLES + SERVICES + WINES
+        NEW_PAGES = [f"/oysters/{oysters[0]['id']}", f"/ro/oysters/{oysters[-1]['id']}", f"/en/oysters/{oysters[1]['id']}", "/ro/about", "/en/about"] + ARTICLES + SERVICES + WINES + SEAFOOD
         @check("19. no horizontal scroll at 320px on oyster pages and articles; action bar with 5 links at 390px")
         def _():
             bad = []
