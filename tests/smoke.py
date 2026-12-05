@@ -552,8 +552,8 @@ def main():
                 canon = re.search(r'<link rel="canonical" href="([^"]+)"', raw)
                 if status != 200 or raw.count("<h1") != 1 or not canon or canon.group(1) != SITE + path                         or raw.count('rel="alternate" hreflang=') != 4 or '"@type":"BreadcrumbList"' not in raw:
                     bad.append(f"{path}: {status}")
-                if "[[p:" in raw or re.search(r"(см\. меню|vezi meniul|see the menu)", raw):
-                    bad.append(f"{path}: unfilled price")
+                if "[[" in raw or re.search(r"(см\. меню|vezi meniul|see the menu)", raw):
+                    bad.append(f"{path}: unfilled price or weight")
             # prices come from the admin (DB), never from page text
             platter = next(i for i in items if i["id"] == "seafood-platter")
             if f'{platter["price"]} MDL' not in get(base + "/plato-moreproduktov")[2]:
