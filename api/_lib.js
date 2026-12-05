@@ -1,5 +1,6 @@
 // Общие помощники для API-роутов.
 // Файлы с префиксом "_" Vercel не публикует как отдельные эндпоинты.
+import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { createClient } from '@supabase/supabase-js';
 
@@ -139,3 +140,36 @@ export function isSafeUrl(v) {
 
 // Только для автотестов: подмена клиента Supabase.
 export function __setSupabaseForTests(client) { _supabase = client; }
+
+// Cloudflare R2 (S3-совместимый API): PUT объекта с подписью AWS SigV4 на встроенном crypto, без aws-sdk.
+// Ключи — R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY в Vercel; бакет публичен через r2.dev.
+const R2_ACCOUNT = '4fa1fccb9afd0376318fb1707d284f2c';
+const R2_BUCKET = 'oysters-lab-photos';
+export const R2_PUBLIC = 'https://pub-27788716831e43f68d80030b0a1df151.r2.dev';
+const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
+const hmac = (k, s) => crypto.createHmac('sha256', k).update(s).digest();
+export const sigV4Key = (secret, date, region, service) =>
+  hmac(hmac(hmac(hmac('AWS4' + secret, date), region), service), 'aws4_request');
+
+export async function r2Put(key, body, type) {
+  const id = process.env.R2_ACCESS_KEY_ID, secret = process.env.R2_SECRET_ACCESS_KEY;
+  if (!id || !secret) throw new Error('R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY не заданы');
+  const host = `${R2_ACCOUNT}.r2.cloudflarestorage.com`;
+  const path = `/${R2_BUCKET}/${key.split('/').map(encodeURIComponent).join('/')}`;
+  const amzDate = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');  // 20261205T101500Z
+  const date = amzDate.slice(0, 8);
+  const hash = sha256(body);
+  const headers = { 'cache-control': 'public, max-age=31536000, immutable', 'content-type': type, host, 'x-amz-content-sha256': hash, 'x-amz-date': amzDate };
+  const signed = Object.keys(headers).join(';');  // уже в алфавитном порядке
+  const canonical = ['PUT', path, '', ...Object.entries(headers).map(([k, v]) => `${k}:${v}`), '', signed, hash].join('\n');
+  const scope = `${date}/auto/s3/aws4_request`;
+  const toSign = ['AWS4-HMAC-SHA256', amzDate, scope, sha256(canonical)].join('\n');
+  const sig = crypto.createHmac('sha256', sigV4Key(secret, date, 'auto', 's3')).update(toSign).digest('hex');
+  const { host: _h, ...sent } = headers;
+  const r = await fetch(`https://${host}${path}`, {
+    method: 'PUT', body,
+    headers: { ...sent, authorization: `AWS4-HMAC-SHA256 Credential=${id}/${scope}, SignedHeaders=${signed}, Signature=${sig}` }
+  });
+  if (!r.ok) throw new Error(`R2 PUT ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  return `${R2_PUBLIC}/${key}`;
+}

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { getSupabase, verifyToken, noStore, serverError } from './_lib.js';
+import { verifyToken, noStore, serverError, r2Put } from './_lib.js';
 
 // Разрешаем только растровые форматы. SVG/HTML запрещены: их можно использовать для XSS.
 const ALLOWED = {
@@ -48,16 +48,10 @@ export default async function handler(req, res) {
   // Имя генерируем на сервере: никаких "../" и перезаписи чужих файлов.
   const fileName = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ALLOWED[type]}`;
 
-  let supabase;
-  try { supabase = getSupabase(); } catch (e) { return serverError(res, e, 'upload'); }
-
-  const { error } = await supabase.storage.from('images').upload(fileName, buffer, {
-    contentType: type,
-    cacheControl: '31536000',
-    upsert: false
-  });
-  if (error) return serverError(res, error, 'upload');
-
-  const { data } = supabase.storage.from('images').getPublicUrl(fileName);
-  return res.status(200).json({ url: data.publicUrl });
+  // Фото — в Cloudflare R2 (трафик бесплатный), а не в Supabase Storage: его 5 ГБ/мес на Free кончились 2026-12.
+  try {
+    return res.status(200).json({ url: await r2Put(fileName, buffer, type) });
+  } catch (e) {
+    return serverError(res, e, 'upload');
+  }
 }

@@ -789,11 +789,11 @@ function safeUrl(url) {
 // Фото из Supabase отдаём через оптимизатор Vercel: он ужимает картинку до нужной
 // ширины и кэширует её у себя. Это экономит трафик Supabase (лимит 5 ГБ/мес на Free)
 // и в разы ускоряет загрузку меню. Если оптимизатор недоступен — откат на оригинал.
-const IMG_HOST = new URL(SUPABASE_URL).host;
+const IMG_HOSTS = [new URL(SUPABASE_URL).host, 'pub-27788716831e43f68d80030b0a1df151.r2.dev'];  // R2 — фото после 2026-12
 const CAN_OPTIMIZE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname);
 function imgSrc(url, width) {
     if (!url || !CAN_OPTIMIZE) return url;
-    try { if (new URL(url).host !== IMG_HOST) return url; } catch { return url; }
+    try { if (!IMG_HOSTS.includes(new URL(url).host)) return url; } catch { return url; }
     return `/_vercel/image?url=${encodeURIComponent(url)}&w=${width}&q=70`;
 }
 function imgTag(url, width, alt) {

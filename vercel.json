@@ -20,6 +20,10 @@
         "protocol": "https",
         "hostname": "lgtgzazoqzenedgzbzmf.supabase.co",
         "pathname": "^/storage/v1/object/public/images/.*$"
+      },
+      {
+        "protocol": "https",
+        "hostname": "pub-27788716831e43f68d80030b0a1df151.r2.dev"
       }
     ]
   },

@@ -398,7 +398,7 @@ function escapeHtml(str) {
 }
 // Миниатюры в админке тоже через оптимизатор Vercel (экономия трафика Supabase).
 function thumb(url) {
-    if (!url || !/^https?:$/.test(location.protocol) || !/\.supabase\.co\//.test(url)) return url;
+    if (!url || !/^https?:$/.test(location.protocol) || !/\.supabase\.co\/|\.r2\.dev\//.test(url)) return url;
     return `/_vercel/image?url=${encodeURIComponent(url)}&w=256&q=70`;
 }
 document.addEventListener('error', e => {
